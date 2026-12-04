@@ -1,5 +1,6 @@
 /* Clean Leie: one stylesheet for every page. Mobile first; wider screens at the bottom. */
 :root {
+  --teal: #14857e;
   --water: #0b4a57;
   --water-dark: #062e37;
   --leaf: #3d8b4f;
@@ -16,6 +17,7 @@
 }
 
 * { box-sizing: border-box; }
+html { overflow-x: clip; } /* full-bleed sections below use 100vw */
 
 body {
   margin: 0;
@@ -45,15 +47,8 @@ h1 { font-size: 1.7rem; line-height: 1.2; margin: .5rem 0 1rem; }
 h2 { font-size: 1.3rem; margin-top: 2rem; }
 .lead { font-size: 1.1rem; color: var(--muted); }
 
-/* Hero on the home page */
-.hero { background: linear-gradient(160deg, var(--water), var(--leaf)); color: #fff; border-radius: var(--radius); padding: 1.5rem 1.25rem; margin-bottom: 1.5rem; }
-.hero h1 { margin-top: 0; }
-.hero p { margin-bottom: 1.25rem; }
 
-/* Urgent hero: murky water turning green, with a warning accent */
-.hero.urgent { background: linear-gradient(165deg, var(--water-dark) 0%, #1f4d3a 55%, var(--algae) 100%); border-top: 5px solid var(--heat); }
 .eyebrow { display: inline-block; margin: 0 0 .75rem; padding: .2rem .7rem; border-radius: 999px; background: var(--heat); color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
-.hero .btn { margin: .25rem .4rem .25rem 0; }
 
 /* Big numbers with sources */
 .facts { display: grid; gap: .75rem; }
@@ -136,7 +131,6 @@ textarea { min-height: 6rem; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .cards.three { grid-template-columns: repeat(3, 1fr); }
   .stats { grid-template-columns: repeat(4, 1fr); }
-  .hero { padding: 2.5rem 2rem; }
 }
 
 @media (min-width: 960px) {
@@ -145,3 +139,75 @@ textarea { min-height: 6rem; }
 .photo { margin: 0 0 .75rem; }
 .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #e4ecea; display: block; }
 .photo figcaption { font-size: .75rem; color: var(--muted); margin-top: .3rem; }
+
+/* ---------- Photo-led layout (home + page heroes) ---------- */
+/* Full-bleed: break out of main's 960px column */
+.photo-hero, .photo-band, .cta-band { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+
+/* Photo hero: --img is set inline on each page. The dark colour shows if the photo fails to load. */
+.photo-hero {
+  position: relative; margin-top: -1rem; margin-bottom: 2rem; color: #fff;
+  min-height: 78vh; display: flex; align-items: flex-end;
+  background: linear-gradient(180deg, rgba(6,46,55,.15) 0%, rgba(6,46,55,.55) 45%, rgba(6,46,55,.92) 100%), var(--img) center / cover no-repeat, var(--water-dark);
+}
+.photo-hero.small { min-height: 46vh; }
+.photo-hero-text { width: 100%; max-width: 960px; margin: 0 auto; padding: 3rem 1rem 3.25rem; }
+.photo-hero h1 { font-size: 2.2rem; line-height: 1.1; margin: 0 0 .75rem; letter-spacing: -.01em; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.photo-hero p { max-width: 40rem; font-size: 1.1rem; }
+.photo-hero .btn { margin: .25rem .4rem .25rem 0; }
+.credit, .photo-hero .credit { position: absolute; right: .6rem; bottom: .3rem; margin: 0; font-size: .7rem; max-width: none; color: rgba(255,255,255,.8); }
+.credit a { color: inherit; }
+.credit .todo, .photo-band .todo { color: var(--text); }
+
+/* Small uppercase labels above headings */
+.label { margin: 0 0 .3rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.label + h2 { margin-top: 0; }
+
+/* Mission statement */
+.mission { text-align: center; max-width: 46rem; margin: 2.5rem auto; }
+.statement { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; line-height: 1.35; margin: 0; }
+
+/* Photo cards */
+.photo-cards { display: grid; gap: 1rem; }
+.photo-card { display: block; background: var(--card); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: transform .15s, box-shadow .15s; }
+.photo-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.photo-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #cfdcd8; }
+.photo-card div { padding: 1rem 1.1rem 1.2rem; }
+.photo-card h2 { margin: 0 0 .4rem; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
+.photo-card p { margin: 0 0 .8rem; color: var(--muted); }
+.more { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.more::after { content: " \2192"; }
+.credit-list { font-size: .75rem; color: var(--muted); }
+
+/* Full-width photo band with content on top */
+.photo-band { position: relative; margin-top: 3rem; margin-bottom: 2.5rem; padding: 3rem max(1rem, calc(50vw - 480px)); color: #fff;
+  background: linear-gradient(rgba(6,46,55,.82), rgba(6,46,55,.88)), var(--img) center / cover no-repeat, var(--water-dark); }
+.photo-band h2 { color: #fff; }
+.photo-band .label { color: #9fe0d6; }
+.photo-band .fact { background: rgba(255,255,255,.94); color: var(--text); }
+.photo-band .credit { bottom: .4rem; }
+
+/* Image + text side by side on wide screens */
+.split { display: grid; gap: 1.25rem; align-items: center; margin: 3rem 0; }
+.split figure { margin: 0; }
+.split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: #cfdcd8; }
+.split figcaption { font-size: .75rem; color: var(--muted); margin-top: .3rem; }
+
+/* Call-to-action band */
+.cta-band { margin-top: 3rem; padding: 3rem max(1rem, calc(50vw - 480px)); background: var(--teal); color: #fff; text-align: center; }
+.cta-band h2 { margin: 0 0 .5rem; font-size: 1.7rem; }
+.cta-band .label { color: #d5f3ee; }
+.cta-band .btn { margin: .4rem .25rem 0; }
+.cta-band + .sources { margin-top: 0; border-top: 0; }
+
+@media (min-width: 720px) {
+  .photo-hero h1 { font-size: 3.2rem; }
+  .photo-hero.small h1 { font-size: 2.6rem; }
+  .photo-hero-text { padding: 4rem 1rem 4.5rem; }
+  .statement { font-size: 1.8rem; }
+  .photo-cards { grid-template-columns: repeat(2, 1fr); }
+  .split { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (min-width: 960px) {
+  .photo-cards { grid-template-columns: repeat(4, 1fr); }
+}
