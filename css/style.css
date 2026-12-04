@@ -209,5 +209,5 @@ textarea { min-height: 6rem; }
   .split { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
 }
 @media (min-width: 960px) {
-  .photo-cards { grid-template-columns: repeat(4, 1fr); }
+  .photo-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; } /* as many equal columns as there are cards */
 }
