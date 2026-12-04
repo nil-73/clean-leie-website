@@ -142,3 +142,6 @@ textarea { min-height: 6rem; }
 @media (min-width: 960px) {
   .facts { grid-template-columns: repeat(4, 1fr); }
 }
+.photo { margin: 0 0 .75rem; }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #e4ecea; display: block; }
+.photo figcaption { font-size: .75rem; color: var(--muted); margin-top: .3rem; }
