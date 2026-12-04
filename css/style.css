@@ -1,8 +1,10 @@
 /* Clean Leie: one stylesheet for every page. Mobile first; wider screens at the bottom. */
 :root {
-  --water: #0e5a6b;
-  --water-dark: #083c48;
+  --water: #0b4a57;
+  --water-dark: #062e37;
   --leaf: #3d8b4f;
+  --algae: #6b7d1f;
+  --heat: #c2410c;
   --bg: #f6f8f7;
   --card: #ffffff;
   --text: #1c2a2e;
@@ -28,7 +30,9 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--water); }
 
 /* Header + nav */
-.site-header { background: var(--water); color: #fff; }
+.site-header { background: var(--water-dark); color: #fff; }
+/* Thin strip under the header: clean water fading into algae and heat. Decorative, not data. */
+.site-header::after { content: ""; display: block; height: 5px; background: linear-gradient(90deg, #2a8aa0, var(--leaf), var(--algae), #d97706, var(--heat)); }
 .site-header .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; max-width: 960px; margin: 0 auto; }
 .logo { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
 .logo span { color: #a8e6b8; }
@@ -46,10 +50,35 @@ h2 { font-size: 1.3rem; margin-top: 2rem; }
 .hero h1 { margin-top: 0; }
 .hero p { margin-bottom: 1.25rem; }
 
+/* Urgent hero: murky water turning green, with a warning accent */
+.hero.urgent { background: linear-gradient(165deg, var(--water-dark) 0%, #1f4d3a 55%, var(--algae) 100%); border-top: 5px solid var(--heat); }
+.eyebrow { display: inline-block; margin: 0 0 .75rem; padding: .2rem .7rem; border-radius: 999px; background: var(--heat); color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.hero .btn { margin: .25rem .4rem .25rem 0; }
+
+/* Big numbers with sources */
+.facts { display: grid; gap: .75rem; }
+.fact { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--heat); border-radius: var(--radius); padding: .9rem 1rem; }
+.fact b { display: block; font-size: 2.4rem; line-height: 1; color: var(--heat); margin-bottom: .35rem; }
+.fact p { margin: 0; }
+.cite { font-size: .8em; text-decoration: none; white-space: nowrap; }
+
+/* Cause-and-effect chain */
+.chain { list-style: none; counter-reset: step; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
+.chain li { counter-increment: step; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem .9rem 3.4rem; }
+.chain li::before { content: counter(step); position: absolute; left: 1rem; top: .85rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--algae); }
+.chain li:last-child::before { background: var(--heat); }
+
+/* Numbered source list */
+.sources { margin-top: 2.5rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.sources ol { padding-left: 1.4rem; }
+.sources li { margin-bottom: .5rem; }
+.sources li:target { background: var(--todo); border-radius: 6px; }
+
 /* Buttons */
 .btn { display: inline-block; background: var(--leaf); color: #fff; border: 0; border-radius: 999px; padding: .8rem 1.4rem; font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer; }
 .btn:hover { filter: brightness(1.08); }
 .btn.light { background: #fff; color: var(--water); }
+.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
 .btn[disabled] { opacity: .6; cursor: wait; }
 
 /* Cards */
@@ -104,7 +133,12 @@ textarea { min-height: 6rem; }
   .site-nav { width: auto; }
   h1 { font-size: 2.2rem; }
   .cards { grid-template-columns: repeat(2, 1fr); }
+  .facts { grid-template-columns: repeat(2, 1fr); }
   .cards.three { grid-template-columns: repeat(3, 1fr); }
   .stats { grid-template-columns: repeat(4, 1fr); }
   .hero { padding: 2.5rem 2rem; }
+}
+
+@media (min-width: 960px) {
+  .facts { grid-template-columns: repeat(4, 1fr); }
 }
