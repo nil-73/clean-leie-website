@@ -150,6 +150,18 @@ Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built
 
 **Restraint rule:** motion belongs to the hero, the pinned harms, the specimen plates and section headings only. No parallax backgrounds, no hover lifts, no auto-playing carousels, no motion on body text, buttons or the suppliers list. Every scroll effect must finish while the element is still fully readable. Everything respects `prefers-reduced-motion: reduce`: the page shows still, the arrow is already drawn, transitions are instant, grain stops. Grain motion also stops and the magnetic pull is off on touch devices.
 
+## 7b. Settings rail
+
+Round icon buttons on the desk to the right of the notebook (on phones: a settings button in the bottom-right corner that opens them). Each choice is stored on the visitor's device.
+- Light/dark mode (follows the device until changed).
+- Larger text (the page is zoomed to 115%).
+- Calm motion (switches off GSAP, Lenis, grain and every animation; in-page links jump instead of glide).
+- High contrast (pencil text becomes ink, stronger lines, no grain).
+- Plain font (Kalam notes and labels switch to Literata).
+- Language: "NL" for now only says Dutch pages are coming soon.
+
+In-page links glide to their section with Lenis, unless calm motion or the device's reduced-motion setting is on.
+
 ## 8. Components
 
 - **Button (primary):** `--accent` fill, `--on-accent` text, Literata 600 17px, padding 12px 20px, radius 4px, min height 44px. Only one primary button per screen. Label says exactly what happens: "Report what you see", "Send report".

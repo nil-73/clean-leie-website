@@ -11,6 +11,22 @@
   if(modeBtn){showMode();devDark.addEventListener('change',showMode);
     modeBtn.addEventListener('click',()=>{root.dataset.mode=isDark()?'light':'dark';try{localStorage.setItem('mode',root.dataset.mode)}catch(e){}showMode()});}
 
+  // other settings: each button flips one data attribute on <html> and is remembered
+  document.querySelectorAll('.tool[data-pref]').forEach(btn=>{
+    const k=btn.dataset.pref,on=btn.dataset.on,sync=()=>btn.setAttribute('aria-pressed',root.dataset[k]===on);
+    sync();
+    btn.addEventListener('click',()=>{
+      if(root.dataset[k]===on)delete root.dataset[k];else root.dataset[k]=on;
+      try{root.dataset[k]?localStorage.setItem(k,on):localStorage.removeItem(k)}catch(e){}
+      sync();
+      if(k==='calm')location.reload(); // motion libraries start once per page load
+    });
+  });
+  const lang=document.getElementById('lang'),soon=document.getElementById('soon');
+  if(lang)lang.addEventListener('click',()=>{soon.hidden=!soon.hidden});
+  const gear=document.getElementById('settings');
+  if(gear)gear.addEventListener('click',()=>{const o=gear.parentElement.classList.toggle('open');gear.setAttribute('aria-expanded',o);if(!o)soon.hidden=true});
+
   // header settles into a quiet bar once the hero is passed
   const head=document.querySelector('header'),hero=document.querySelector('.hero, .photo-hero');
   const io=new IntersectionObserver(([e])=>head.classList.toggle('settled',!e.isIntersecting),{rootMargin:'-64px 0px 0px 0px'});
@@ -24,7 +40,7 @@
       .forEach(([t,la,lo])=>L.circleMarker([la,lo],{radius:7,color:'oklch(0.27 0.04 255)',weight:2,fillColor:'oklch(0.60 0.08 125)',fillOpacity:.9}).addTo(m).bindTooltip(t));
   }
 
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches||root.dataset.calm==='on';
   const fine=matchMedia('(pointer: fine)').matches;
 
   if(!still && window.gsap && window.ScrollTrigger){
@@ -32,6 +48,8 @@
     // smooth inertia scrolling, driven by GSAP's ticker
     if(window.Lenis){
       const lenis=new Lenis({lerp:.1});
+      // in-page links glide to their section (Lenis takes over native smooth scroll)
+      document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-80,duration:1.2});history.pushState(null,'',a.getAttribute('href'))});
       lenis.on('scroll',ScrollTrigger.update);
       gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
     }

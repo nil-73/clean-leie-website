@@ -19,6 +19,9 @@
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;overflow-x:clip}
+:root:not([data-calm=on]){scroll-behavior:smooth}
+html.lenis{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto!important}}
 body{margin:0;background:var(--desk);padding:clamp(8px,3vw,40px) clamp(6px,3vw,40px);color:var(--ink);font:400 17px/1.65 Literata,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--moss);text-underline-offset:3px}
 a:hover{color:var(--ink);text-decoration-thickness:2px}
@@ -212,3 +215,20 @@ form .btn{background:var(--accent);border-color:var(--accent);color:var(--on-acc
 /* keep a desk margin wide enough for the rail */
 @media(min-width:701px) and (max-width:1400px){body{padding-right:72px}}
 @media(max-width:700px){.rail{top:auto;bottom:14px;right:14px;transform:none}}
+
+.tools{display:flex;flex-direction:column;gap:10px}
+.tool[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tool .fill{fill:currentColor;stroke:none}
+.tl{font:600 14px/1 Literata,Georgia,serif;letter-spacing:.02em}
+#settings{display:none}
+.soon{position:absolute;right:54px;bottom:0;width:230px;margin:0;padding:10px 12px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 14px -8px oklch(0.2 0.03 255 / .6)}
+@media(max-width:700px){#settings{display:grid}.tools{display:none}.rail.open .tools{display:flex}.rail{flex-direction:column-reverse}}
+/* settings */
+:root[data-text=large] .sheet{zoom:1.15}
+:root[data-calm=on] *,:root[data-calm=on] *::before,:root[data-calm=on] *::after{animation:none!important;transition:none!important}
+:root[data-calm=on] .draw path{stroke-dashoffset:0}
+:root[data-contrast=high]{--pencil:var(--ink);--line:light-dark(oklch(0.45 0.04 255),oklch(0.8 0.02 115));--grid:light-dark(oklch(0.91 0.02 115),oklch(0.27 0.02 255))}
+:root[data-contrast=high] body::after{display:none}
+:root[data-contrast=high] a{text-decoration-color:currentColor}
+:root[data-font=plain]{--hand:Literata,Georgia,serif}
+:root[data-font=plain] .eyebrow,:root[data-font=plain] .label,:root[data-font=plain] .note,:root[data-font=plain] .tag{font-size:15px}
