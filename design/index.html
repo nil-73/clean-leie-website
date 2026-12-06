@@ -35,8 +35,10 @@ p{margin:0 0 16px;text-wrap:pretty}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
 section{padding:clamp(48px,8vw,112px) 0;border-top:1px solid var(--line)}
 .read{max-width:62ch}
-/* placeholders: intentionally grey, replaced in Step 3 */
-.ph{color:var(--pencil)}
+/* image placeholders stay until Step 4 */
+.eyebrow{font:400 18px/1.3 var(--hand);color:var(--pencil);margin:0 0 8px}
+.hl{font-style:normal;text-decoration:underline wavy var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.todo{background:light-dark(oklch(0.93 0.08 100),oklch(0.4 0.06 100));padding:0 4px;border-radius:3px}
 .img{display:grid;place-items:center;text-align:center;padding:16px;background:var(--surface);border:1.5px dashed var(--line);border-radius:4px;color:var(--pencil);font-size:15px;aspect-ratio:4/3}
 /* buttons */
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:12px 20px;border-radius:4px;font:600 17px/1.2 Literata,Georgia,serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
@@ -76,7 +78,7 @@ nav a[aria-current]{text-decoration-thickness:2px}
 @keyframes draw{to{stroke-dashoffset:0}}
 /* harms: heading pinned on the left while the rows scroll past */
 .pin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
-.pin h2{position:sticky;top:120px;font-size:clamp(30px,5vw,42px);line-height:1.1}
+.pin>div{position:sticky;top:120px}.pin h2{font-size:clamp(30px,5vw,42px);line-height:1.1}
 .rows li{min-height:36vh;align-content:center}
 .rows{list-style:none;margin:0;padding:0}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14ch);gap:32px;padding:24px 0;border-top:1px solid var(--line)}
@@ -102,7 +104,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   .hero,.report .wrap,.cleanup .wrap{grid-template-columns:minmax(0,1fr)}
   .specimens{grid-template-columns:minmax(0,1fr);max-width:440px}
   .rows li,.suppliers li{grid-template-columns:minmax(0,1fr);gap:8px}
-  .pin{grid-template-columns:minmax(0,1fr)}.pin h2{position:static}.rows li{min-height:0}
+  .pin{grid-template-columns:minmax(0,1fr)}.pin>div{position:static}.rows li{min-height:0}
 }
 /* Bold and kinetic (design.md section 7). Load: hero moves in. Scroll: pinned harms, scrubbed plates, hero exit. */
 @media(prefers-reduced-motion:no-preference){
@@ -145,27 +147,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 <main id="top">
   <div class="wrap hero">
     <div>
+      <p class="eyebrow">Ghent's canals, every summer</p>
       <h1>Algae is choking the Leie. Learn what it does, then help clear it.</h1>
       <p class="lede">When algae spreads over Ghent's canals it blocks the light for water plants, and when it dies it uses up the oxygen that fish and snails need to breathe. This site shows you how to recognise it, report it and clear it safely, for the businesses on the water and everyone who lives along it.</p>
       <div class="actions">
-        <a class="btn primary" href="#report">Report what you see</a>
+        <a class="btn primary" href="report.html">Report what you see</a>
         <a class="btn" href="#recognise">Recognise the algae</a>
       </div>
     </div>
     <figure class="plate" style="margin:0">
       <div class="img">Hero image: duckweed covering the water at the Lieve, close photo from the quay</div>
-      <figcaption class="slip"><b>Duckweed (kroos)</b><span class="ph">Placeholder: one line on how to spot it</span></figcaption>
-      <p class="note"><svg class="draw" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 34c12-4 26-14 44-28M38 5l11 1-3 10"/></svg><span class="ph">Placeholder note: what it does to the river</span></p>
+      <figcaption class="slip"><b>Duckweed (kroos)</b>Tiny round leaves, a few millimetres wide</figcaption>
+      <p class="note"><svg class="draw" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 34c12-4 26-14 44-28M38 5l11 1-3 10"/></svg><span>a thick layer <em class="hl">kills</em> fish</span></p>
     </figure>
   </div>
 
   <section id="why">
     <div class="wrap pin">
-      <h2 class="ph">Placeholder heading: why algae is bad for the river</h2>
+      <div>
+        <p class="eyebrow">Why it matters</p>
+        <h2>What algae does to the river</h2>
+        <p>In autumn 2026 duckweed covered the Leie for weeks. Boat engines overheated on clogged filters, and one Ghent boat company stopped its long tours (<a href="https://www.vrt.be/vrtnws/nl/2026/10/05/eendenkroos-gent-rondvaarten-bootjes-toerisme-hinder-klimaat-wat/">VRT, 5 Oct 2026</a>).</p>
+      </div>
       <ul class="rows">
-        <li><div><h3 class="ph">Harm one: oxygen</h3><p class="ph">Placeholder copy: what happens to fish and snails when a bloom dies off.</p></div><p class="note ph">margin note</p></li>
-        <li><div><h3 class="ph">Harm two: light</h3><p class="ph">Placeholder copy: how a green carpet starves the water plants underneath.</p></div><p class="note ph">margin note</p></li>
-        <li><div><h3 class="ph">Harm three: toxins</h3><p class="ph">Placeholder copy: blue-green algae and the risk to pets and people.</p></div><p class="note ph">margin note</p></li>
+        <li><div><h3>It takes the oxygen</h3><p>A thick green layer cuts the water off from the air. When the algae dies and rots, it uses up even more oxygen, and fish and snails suffocate.</p></div><p class="note">fish run out of <em class="hl">air</em></p></li>
+        <li><div><h3>It blocks the light</h3><p>Mats of algae shade the water plants underneath. Without light they die back, and the small animals that live among them lose their shelter.</p></div><p class="note">plants below go <em class="hl">dark</em></p></li>
+        <li><div><h3>Some of it is toxic</h3><p>Blue-green algae are bacteria that make toxins. They can make people and animals ill, so stay out of the water and keep your dog out too.</p></div><p class="note">keep your <em class="hl">dog</em> out</p></li>
       </ul>
     </div>
   </section>
@@ -173,14 +180,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <section id="recognise">
     <div class="wrap">
       <div class="read">
-        <h2 class="ph">Placeholder heading: recognise what's on the water</h2>
-        <p class="ph">Placeholder copy: one sentence introducing the three things people see most on Ghent's canals.</p>
+        <p class="eyebrow">Field guide</p>
+        <h2>Three things turn the canals green</h2>
+        <p>Only one of them is dangerous to touch. Here's how to tell them apart from the quay.</p>
       </div>
       <div class="specimens">
-        <figure class="plate" style="margin:0"><div class="img">Specimen: duckweed, close-up of the floating fronds</div><figcaption class="slip"><b>Duckweed (kroos)</b><span class="ph">How to spot it</span></figcaption></figure>
-        <figure class="plate" style="margin:0"><div class="img">Specimen: filamentous algae, green threads on a canal wall</div><figcaption class="slip"><b>Filamentous algae</b><span class="ph">How to spot it</span></figcaption></figure>
-        <figure class="plate" style="margin:0"><div class="img">Specimen: blue-green algae, a turquoise scum at the edge of the water</div><figcaption class="slip"><b>Blue-green algae (blauwalg)</b><span class="ph">How to spot it</span></figcaption>
-          <p class="warn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 1.5 17.5h17zM10 8v4.5M10 14.8v.2"/></svg><span><b>Warning.</b> <span class="ph">Placeholder: keep pets and people out of the water.</span></span></p></figure>
+        <figure class="plate" style="margin:0"><div class="img">Specimen: duckweed, close-up of the floating fronds</div><figcaption class="slip"><b>Duckweed (kroos)</b>A floating plant, not an algae. Not harmful to touch.</figcaption></figure>
+        <figure class="plate" style="margin:0"><div class="img">Specimen: filamentous algae, green threads on a canal wall</div><figcaption class="slip"><b>Filamentous algae</b>Slimy green threads on walls, docks and hulls. Not toxic.</figcaption></figure>
+        <figure class="plate" style="margin:0"><div class="img">Specimen: blue-green algae, a turquoise scum at the edge of the water</div><figcaption class="slip"><b>Blue-green algae (blauwalg)</b>Looks like pea soup or spilled green paint.</figcaption>
+          <p class="warn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 1.5 17.5h17zM10 8v4.5M10 14.8v.2"/></svg><span><b>Warning.</b> It can be toxic. Keep people and pets out of the water and report it.</span></p></figure>
       </div>
       <a class="btn" href="algae.html">Open the algae guide</a>
     </div>
@@ -189,13 +197,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <section class="report" id="report">
     <div class="wrap">
       <div>
-        <h2 class="ph">Placeholder heading: seen algae, trash or a bad smell?</h2>
-        <p class="ph">Placeholder copy: reporting takes about a minute, needs no account, and helps us map where the problem is worst.</p>
+        <p class="eyebrow">Report</p>
+        <h2>Seen algae, trash or a bad smell?</h2>
+        <p>Tell us the spot and what you saw. It takes about a minute, and you don't need an account or an email address.</p>
         <a class="btn primary" href="report.html">Report what you see</a>
         <dl class="facts">
-          <dt>When</dt><dd class="ph">Placeholder: reports open any time, read by the team every week</dd>
-          <dt>Where</dt><dd class="ph">Placeholder: Ghent's canals and the Leie, from Portus Ganda to the Coupure</dd>
-          <dt>Privacy</dt><dd><a href="privacy.html">How we handle your report</a></dd>
+          <dt>When</dt><dd>Any time, straight from your phone at the water</dd>
+          <dt>Where</dt><dd>Anywhere on Ghent's canals and the Leie, from Portus Ganda to the Coupure</dd>
+          <dt>Privacy</dt><dd>Email is optional. <a href="privacy.html">How we handle your report</a></dd>
         </dl>
       </div>
       <div class="img map">Map: Ghent's canals with the known report spots pinned (Graslei, Korenlei, Gravensteen, Lieve, Coupure, Portus Ganda)</div>
@@ -205,13 +214,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <section id="suppliers">
     <div class="wrap">
       <div class="read">
-        <h2 class="ph">Placeholder heading: local help for businesses on the water</h2>
-        <p class="ph">Placeholder copy: where boat companies and restaurants in Ghent find cleaning products, filters and odour solutions. Public information only, no adverts.</p>
+        <p class="eyebrow">For businesses</p>
+        <h2>Local help for businesses on the water</h2>
+        <p>Who services boat engines and sells professional cleaning products in and around Ghent. Public information only. Nobody pays to be listed.</p>
       </div>
       <ul class="suppliers">
-        <li><b class="ph">Supplier name</b><span class="ph">What they sell, address</span></li>
-        <li><b class="ph">Supplier name</b><span class="ph">What they sell, address</span></li>
-        <li><b class="ph">Supplier name</b><span class="ph">What they sell, address</span></li>
+        <li><b>Ghent Marine Center</b><span>Outboard service and parts. Durmakker 6-i, Evergem</span></li>
+        <li><b>Elektro-Zeeland / Battery Street Gent</b><span>Boat repair and maintenance. Voormuide 95, Gent</span></li>
+        <li><b>Christeyns</b><span>Professional cleaning and hygiene products. Afrikalaan 182, Gent</span></li>
       </ul>
       <a class="btn" href="suppliers.html">See all suppliers</a>
     </div>
@@ -221,8 +231,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="wrap">
       <div class="img">Cleanup image: gloved hands lifting trash from the water with a grabber, on a Ghent quay</div>
       <div class="read">
-        <h2 class="ph">Placeholder heading: clean up a stretch yourself</h2>
-        <p class="ph">Placeholder copy: what to bring, how to stay safe near the water, and where to take what you collect.</p>
+        <p class="eyebrow">Do it yourself</p>
+        <h2>Clean up a stretch yourself</h2>
+        <p>Register your spot on the Mooimakers map, bring gloves and a grabber, and stay on the quay. Drained duckweed can go in your GFT bin. Leave blue-green algae alone and report it.</p>
         <a class="btn" href="cleanup.html">Read the cleanup guide</a>
       </div>
     </div>
@@ -231,8 +242,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 <footer>
   <div class="wrap">
-    <p style="margin:0">Clean Leie is a student project at HOGENT E-lab.</p>
-    <p style="margin:0"><a href="privacy.html">Privacy</a> <span class="ph">Photo credits placeholder</span></p>
+    <p style="margin:0">Clean Leie, a student project at HOGENT E-lab in Ghent. Contact: <span class="todo">team email to be added</span></p>
+    <p style="margin:0"><a href="privacy.html">Privacy</a></p>
   </div>
 </footer>
 <script>{
