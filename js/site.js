@@ -14,7 +14,7 @@
     const m=L.map(document.querySelector('#map.home-map'),{scrollWheelZoom:false}).setView([51.0555,3.7215],14);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
     [['Graslei',51.0545,3.7210],['Korenlei',51.0548,3.7200],['Gravensteen',51.0572,3.7208],['Lieve',51.0585,3.7175],['Coupure',51.0510,3.7135],['Portus Ganda',51.0553,3.7335]]
-      .forEach(([t,la,lo])=>L.circleMarker([la,lo],{radius:7,color:'oklch(0.33 0.03 270)',weight:2,fillColor:'oklch(0.52 0.08 200)',fillOpacity:.9}).addTo(m).bindTooltip(t));
+      .forEach(([t,la,lo])=>L.circleMarker([la,lo],{radius:7,color:'oklch(0.27 0.04 255)',weight:2,fillColor:'oklch(0.55 0.11 195)',fillOpacity:.9}).addTo(m).bindTooltip(t));
   }
 
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;

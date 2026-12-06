@@ -30,29 +30,41 @@ This is the source of truth for how the Clean Leie website looks, reads and move
 
 ## 3. Palette (OKLCH, named roles)
 
-Updated 6 December 2026 at Nil's request, after a reference of a spiral notebook page: the site is a sheet of grid paper lying on a slate desk, with masking tape, washi-tape labels and graphite ink. Teal is the only saturated colour.
+Nil's palette (6 December 2026): lichen paper, gall ink, blue-green, moss and pencil, laid out as a notebook. The site is a sheet of lichen-tinted grid paper on an ink-blue desk, with spiral holes along the top, moss-tinted tape on the photos and blue-green washi labels. Blue-green is the only saturated colour.
 
-| Role | Name | Light | Dark ("the same notebook by lamplight") |
+**The five core colours**
+
+| Name | Role | OKLCH |
+|---|---|---|
+| Lichen paper | `--bg` | `0.94 0.025 115` |
+| Gall ink | `--ink` | `0.27 0.04 255` |
+| Blue-green | `--accent` | `0.55 0.11 195` |
+| Moss | `--moss` (support: tape on photos) | `0.60 0.08 125` |
+| Pencil | `--pencil` (support: notes, captions) | `0.55 0.02 255` |
+
+**Derived roles** (tints of the five, no new hues)
+
+| Role | Use | Light | Dark ("the same notebook by lamplight") |
 |---|---|---|---|
-| `--desk` | Slate desk (around the sheet) | `oklch(0.40 0.03 275)` | `oklch(0.18 0.02 275)` |
-| `--bg` | Grid paper | `oklch(0.935 0.014 85)` | `oklch(0.27 0.012 85)` |
-| `--grid` | Grid lines (24px squares) | `oklch(0.865 0.018 85)` | `oklch(0.33 0.012 85)` |
-| `--surface` | Clean sheet (photo plates, report card, inputs) | `oklch(0.977 0.005 90)` | `oklch(0.31 0.01 85)` |
-| `--ink` | Graphite ink (text, headings) | `oklch(0.33 0.03 270)` | `oklch(0.92 0.012 85)` |
-| `--pencil` | Pencil (notes, captions, muted text) | `oklch(0.50 0.025 270)` | `oklch(0.76 0.015 85)` |
-| `--line` | Ruled and dashed lines | `oklch(0.80 0.02 85)` | `oklch(0.40 0.012 85)` |
-| `--tape` | Masking tape on photos | `oklch(0.88 0.012 95 / .75)` | `oklch(0.55 0.01 95 / .6)` |
-| `--accent` | Washi teal (the one saturated accent: primary button, focus, link underline) | `oklch(0.52 0.08 200)` | `oklch(0.74 0.075 195)` |
-| `--label` | Washi-tape label (section labels, a lighter tint of the accent) | `oklch(0.76 0.07 195)` | `oklch(0.52 0.07 200)` |
-| `--on-accent` | Text on accent | `oklch(0.977 0.005 90)` | `oklch(0.22 0.02 270)` |
+| `--desk` | Desk around the sheet (deep gall ink) | `oklch(0.30 0.035 255)` | `oklch(0.17 0.02 255)` |
+| `--bg` | Grid paper | `oklch(0.94 0.025 115)` | `oklch(0.24 0.025 255)` |
+| `--grid` | Grid lines, 24px squares | `oklch(0.875 0.03 115)` | `oklch(0.30 0.025 255)` |
+| `--surface` | Clean sheet: photo plates, cards, form fields | `oklch(0.97 0.015 115)` | `oklch(0.29 0.025 255)` |
+| `--ink` | Text, headings | `oklch(0.27 0.04 255)` | `oklch(0.93 0.02 115)` |
+| `--pencil` | Notes, captions, muted text | `oklch(0.55 0.02 255)` | `oklch(0.75 0.02 115)` |
+| `--line` | Dashed and ruled lines | `oklch(0.82 0.03 115)` | `oklch(0.38 0.025 255)` |
+| `--tape` | Tape on photos (moss at 35%) | `oklch(0.60 0.08 125 / .35)` | `oklch(0.68 0.08 125 / .35)` |
+| `--accent` | Primary button, focus ring, link underline | `oklch(0.55 0.11 195)` | `oklch(0.72 0.11 195)` |
+| `--label` | Washi-tape section labels (light accent tint) | `oklch(0.80 0.08 195)` | `oklch(0.50 0.09 195)` |
+| `--on-accent` | Text on the accent | `oklch(0.97 0.015 115)` | `oklch(0.22 0.03 255)` |
 
 **Rules**
-- OKLCH only. Never `#000` or `#fff`. Paper neutrals lean warm (hue 85 to 95), ink and desk lean slate-violet (hue 270 to 275).
-- One accent: teal. The washi labels are a lighter tint of it, never a second hue. Keep accent under about 10% of any screen.
+- OKLCH only. Never `#000` or `#fff`. Paper neutrals lean lichen (hue 115), ink, pencil and desk lean blue (hue 255).
+- One accent: blue-green. The labels are a lighter tint of it, never a second hue. Keep it under about 10% of any screen.
+- Moss is quiet support (tape), never for buttons or text links.
 - Grid paper is two 1px line patterns, not a gradient wash. Separators are dashed, like pencil lines.
-- Warnings (toxic blue-green algae) use ink on a light accent tint, a 2px accent rule on the left and the word "Warning". No red.
+- Warnings use ink on a light accent tint with an accent rule on the left and the word "Warning". No red.
 - Body text is always `--ink` on `--bg` or `--surface`. `--pencil` only for text of 15px and up.
-- This is warm off-white paper with a teal accent and a slate frame, which stays clear of the cream + serif + terracotta default.
 
 ## 4. Type
 
@@ -102,8 +114,8 @@ All three are free on Google Fonts. Load once with `display=swap`. Fallbacks: `Y
 ## 6. Signature element: specimen plates with margin notes
 
 The one memorable thing. Every algae, plant or photo is shown as a **specimen plate**:
-- The photo sits on a `--surface` card with a 4px radius, a slight rotation (`-0.6deg` or `0.8deg`, alternating) and two strips of masking tape (`--tape`) drawn in CSS at the top corners.
-- The whole page is a notebook sheet: grid paper with spiral holes and coil rings along the top, lying on the slate desk. Section labels are teal washi-tape strips in Kalam, slightly rotated.
+- The photo sits on a `--surface` card with a 4px radius, a slight rotation (`-0.6deg` or `0.8deg`, alternating) and two strips of moss-tinted tape (`--tape`) drawn in CSS at the top corners.
+- The whole page is a notebook sheet: grid paper with spiral holes and coil rings along the top, lying on the ink-blue desk. Section labels are blue-green washi-tape strips in Kalam, slightly rotated.
 - Below it, a **label slip** in Literata: the common name, the Dutch name in brackets (for example *Duckweed (kroos)*), and a one-line "how to spot it".
 - Beside it (or below on phones), a **pencilled margin note** in Kalam and `--pencil`, with a small hand-drawn arrow (inline SVG, 1.5px stroke, round caps) pointing at the photo. The note says what it does to the river, for example *"uses up the oxygen when it dies, so fish suffocate"*.
 

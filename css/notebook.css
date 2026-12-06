@@ -1,17 +1,18 @@
 
 /* Clean Leie: one stylesheet for every page, from design.md "Field notebook". Mobile first. */
 :root{color-scheme:light dark;
-  --desk:light-dark(oklch(0.40 0.03 275),oklch(0.18 0.02 275));
-  --bg:light-dark(oklch(0.935 0.014 85),oklch(0.27 0.012 85));
-  --grid:light-dark(oklch(0.865 0.018 85),oklch(0.33 0.012 85));
-  --surface:light-dark(oklch(0.977 0.005 90),oklch(0.31 0.01 85));
-  --ink:light-dark(oklch(0.33 0.03 270),oklch(0.92 0.012 85));
-  --pencil:light-dark(oklch(0.50 0.025 270),oklch(0.76 0.015 85));
-  --line:light-dark(oklch(0.80 0.02 85),oklch(0.40 0.012 85));
-  --tape:light-dark(oklch(0.88 0.012 95 / .75),oklch(0.55 0.01 95 / .6));
-  --accent:light-dark(oklch(0.52 0.08 200),oklch(0.74 0.075 195));
-  --label:light-dark(oklch(0.76 0.07 195),oklch(0.52 0.07 200));
-  --on-accent:light-dark(oklch(0.977 0.005 90),oklch(0.22 0.02 270));
+  --desk:light-dark(oklch(0.30 0.035 255),oklch(0.17 0.02 255));
+  --bg:light-dark(oklch(0.94 0.025 115),oklch(0.24 0.025 255));
+  --grid:light-dark(oklch(0.875 0.03 115),oklch(0.30 0.025 255));
+  --surface:light-dark(oklch(0.97 0.015 115),oklch(0.29 0.025 255));
+  --ink:light-dark(oklch(0.27 0.04 255),oklch(0.93 0.02 115));
+  --pencil:light-dark(oklch(0.55 0.02 255),oklch(0.75 0.02 115));
+  --line:light-dark(oklch(0.82 0.03 115),oklch(0.38 0.025 255));
+  --moss:light-dark(oklch(0.60 0.08 125),oklch(0.68 0.08 125));
+  --tape:light-dark(oklch(0.60 0.08 125 / .35),oklch(0.68 0.08 125 / .35));
+  --accent:light-dark(oklch(0.55 0.11 195),oklch(0.72 0.11 195));
+  --label:light-dark(oklch(0.80 0.08 195),oklch(0.50 0.09 195));
+  --on-accent:light-dark(oklch(0.97 0.015 115),oklch(0.22 0.03 255));
   --serif:"Young Serif",Georgia,serif;--hand:Kalam,"Comic Neue",cursive}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,14 +31,14 @@ section{padding:clamp(48px,8vw,112px) 0;border-top:1px dashed var(--line)}
 /* the notebook sheet: grid paper on a slate desk, spiral holes along the top */
 .sheet{position:relative;max-width:1240px;margin:0 auto;padding-top:30px;border-radius:6px;background-color:var(--bg);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
-  box-shadow:0 30px 60px -30px oklch(0.1 0.02 275 / .7)}
+  box-shadow:0 30px 60px -30px oklch(0.12 0.03 255 / .7)}
 .sheet::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-radius:6px 6px 0 0;
   background:radial-gradient(circle at 50% 62%,var(--desk) 0 5px,transparent 5.5px) 6px 0/26px 30px repeat-x,var(--bg)}
 .sheet::after{content:"";position:absolute;top:-10px;left:6px;right:6px;height:22px;pointer-events:none;
-  background:radial-gradient(ellipse 4px 11px at 50% 50%,transparent 2.2px,light-dark(oklch(0.72 0.01 270),oklch(0.55 0.01 270)) 2.6px 3.8px,transparent 4.2px) 0 0/26px 22px repeat-x}
+  background:radial-gradient(ellipse 4px 11px at 50% 50%,transparent 2.2px,light-dark(oklch(0.72 0.01 255),oklch(0.55 0.01 255)) 2.6px 3.8px,transparent 4.2px) 0 0/26px 22px repeat-x}
 .read{max-width:62ch}
 /* image placeholders stay until Step 4 */
-.eyebrow{display:inline-block;font:400 19px/1.2 var(--hand);color:var(--ink);background:var(--label);padding:4px 14px 3px;margin:0 0 14px;transform:rotate(-1.5deg);box-shadow:0 2px 3px -2px oklch(0.2 0.02 270 / .5)}
+.eyebrow{display:inline-block;font:400 19px/1.2 var(--hand);color:var(--ink);background:var(--label);padding:4px 14px 3px;margin:0 0 14px;transform:rotate(-1.5deg);box-shadow:0 2px 3px -2px oklch(0.2 0.03 255 / .5)}
 .hl{font-style:normal;text-decoration:underline wavy var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .todo{background:light-dark(oklch(0.93 0.08 100),oklch(0.4 0.06 100));padding:0 4px;border-radius:3px}
 .img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--line)}
@@ -67,9 +68,9 @@ nav a[aria-current]{text-decoration-thickness:2px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px)}
 .lede{font-size:18px;max-width:52ch}
 /* signature: specimen plate + margin note */
-.plate{position:relative;background:var(--surface);padding:14px 14px 16px;border-radius:4px;box-shadow:0 12px 24px -14px oklch(0.25 0.03 270 / .55);--r:-.6deg;transform:rotate(var(--r))}
+.plate{position:relative;background:var(--surface);padding:14px 14px 16px;border-radius:4px;box-shadow:0 12px 24px -14px oklch(0.25 0.04 255 / .55);--r:-.6deg;transform:rotate(var(--r))}
 .plate:nth-child(even){--r:.8deg}
-.plate::before,.plate::after{content:"";position:absolute;top:-10px;width:64px;height:22px;background:var(--tape);box-shadow:0 1px 1px oklch(0.2 0.02 270 / .12)}
+.plate::before,.plate::after{content:"";position:absolute;top:-10px;width:64px;height:22px;background:var(--tape);box-shadow:0 1px 1px oklch(0.2 0.03 255 / .12)}
 .plate::before{left:18px;transform:rotate(-4deg)}.plate::after{right:18px;transform:rotate(5deg)}
 .slip{margin:12px 2px 0;font-size:15px;line-height:1.5}
 .slip b{display:block;font-size:17px}
@@ -135,7 +136,7 @@ nav a:not(.btn):hover{text-decoration-thickness:2px}
 .lead{font-size:18px;max-width:62ch}
 /* page hero: words on the paper, the photo taped beside them */
 .photo-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(32px,6vw,72px) 0 0;position:relative}
-.hero-photo{grid-column:2;grid-row:1;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--surface);border:14px solid var(--surface);border-bottom-width:40px;border-radius:4px;transform:rotate(1.2deg);box-shadow:0 12px 24px -14px oklch(0.25 0.03 270 / .55)}
+.hero-photo{grid-column:2;grid-row:1;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--surface);border:14px solid var(--surface);border-bottom-width:40px;border-radius:4px;transform:rotate(1.2deg);box-shadow:0 12px 24px -14px oklch(0.25 0.04 255 / .55)}
 .photo-hero-text{grid-column:1;grid-row:1}
 .photo-hero-text p:not(.eyebrow){font-size:18px;max-width:52ch}
 .photo-hero .credit{grid-column:1/-1;grid-row:2;margin:0;justify-self:end}
@@ -146,7 +147,7 @@ nav a:not(.btn):hover{text-decoration-thickness:2px}
 .alert{padding:14px 16px;background:color-mix(in oklch,var(--accent) 14%,var(--surface));border-left:3px solid var(--accent);border-radius:0 4px 4px 0;max-width:75ch}
 /* cards are taped sheets of paper, not identical tiles: alternate tilt */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 32px;align-items:start;list-style:none;padding:0}
-.card{position:relative;background:var(--surface);padding:20px 20px 22px;border-radius:4px;box-shadow:0 12px 24px -14px oklch(0.25 0.03 270 / .55);transform:rotate(-.4deg)}
+.card{position:relative;background:var(--surface);padding:20px 20px 22px;border-radius:4px;box-shadow:0 12px 24px -14px oklch(0.25 0.04 255 / .55);transform:rotate(-.4deg)}
 .card:nth-child(even){transform:rotate(.5deg)}
 .card::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:var(--tape);transform:rotate(-2deg)}
 .card h2,.card h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin:8px 0 8px}
