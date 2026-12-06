@@ -1,3 +1,18 @@
+// Dutch messages for the /nl/ pages; English is the default.
+const NL={
+ "Please choose what you saw: algae, trash, smell or other.": "Kies wat je zag: algen, afval, geur of iets anders.",
+ "Please choose the closest spot.": "Kies de dichtstbijzijnde plek.",
+ "Please fill in the date and time.": "Vul de datum en tijd in.",
+ "That email address doesn't look right.": "Dat e-mailadres lijkt niet te kloppen.",
+ "To leave your email, please tick the consent box. Or leave the email empty.": "Vink het toestemmingsvakje aan om je e-mailadres achter te laten. Of laat het e-mailveld leeg.",
+ "Sending…": "Versturen…",
+ "Thanks! (Demo mode: the database isn't connected yet, so nothing was stored.)": "Bedankt! (Demomodus: de database is nog niet gekoppeld, dus er is niets bewaard.)",
+ "Thanks! Your report was sent. It helps us show where the canals need attention.": "Bedankt! Je melding is verstuurd. Ze helpt ons te tonen waar de kanalen aandacht nodig hebben.",
+ "The map background couldn't load. Choose the closest spot from the list instead.": "De kaart kon niet laden. Kies de dichtstbijzijnde plek uit de lijst.",
+ "Sorry, sending failed. Please check your connection and try again.": "Versturen is mislukt. Controleer je verbinding en probeer het opnieuw."
+};
+const t=s=>document.documentElement.lang==="nl"?NL[s]||s:s;
+
 // Report form: optional map pin, photo clean-up, and sending to Supabase.
 const { supabaseUrl, supabaseAnonKey } = window.CLEAN_LEIE_CONFIG;
 const demoMode = !supabaseUrl || !supabaseAnonKey;
@@ -15,13 +30,21 @@ form.seen_at.value = now.toISOString().slice(0, 16);
 let pin = null;
 if (window.L) {
   const map = L.map("map").setView([51.0545, 3.7205], 15);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
+  // tiles can fail (offline, or a preview that blocks outside images): say so, the dropdown still works
+  tiles.once("tileerror", () => {
+    const note = document.createElement("p");
+    note.className = "map-note";
+    note.textContent = t("The map background couldn't load. Choose the closest spot from the list instead.");
+    map.getContainer().after(note);
+  });
+  // a drawn circle pin, so it shows even where image files can't load
   map.on("click", (e) => {
     if (pin) pin.setLatLng(e.latlng);
-    else pin = L.marker(e.latlng).addTo(map);
+    else pin = L.circleMarker(e.latlng, { radius: 9, color: "oklch(0.27 0.04 255)", weight: 2, fillColor: "oklch(0.55 0.11 195)", fillOpacity: 1 }).addTo(map);
   });
 } else {
   document.getElementById("map").hidden = true; // map library didn't load; the dropdown still works
@@ -61,11 +84,11 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = form.email.value.trim();
 
-  if (!form.problem_type.value) return show("err", "Please choose what you saw: algae, trash, smell or other.");
-  if (!form.spot.value) return show("err", "Please choose the closest spot.");
-  if (!form.seen_at.value) return show("err", "Please fill in the date and time.");
-  if (email && !form.email.checkValidity()) return show("err", "That email address doesn't look right.");
-  if (email && !form.consent.checked) return show("err", "To leave your email, please tick the consent box. Or leave the email empty.");
+  if (!form.problem_type.value) return show("err", t("Please choose what you saw: algae, trash, smell or other."));
+  if (!form.spot.value) return show("err", t("Please choose the closest spot."));
+  if (!form.seen_at.value) return show("err", t("Please fill in the date and time."));
+  if (email && !form.email.checkValidity()) return show("err", t("That email address doesn't look right."));
+  if (email && !form.consent.checked) return show("err", t("To leave your email, please tick the consent box. Or leave the email empty."));
 
   const report = {
     problem_type: form.problem_type.value,
@@ -81,7 +104,7 @@ form.addEventListener("submit", async (e) => {
   };
 
   button.disabled = true;
-  show("ok", "Sending…");
+  show("ok", t("Sending…"));
   try {
     const file = form.photo.files[0];
     if (demoMode) {
@@ -99,11 +122,11 @@ form.addEventListener("submit", async (e) => {
     form.seen_at.value = now.toISOString().slice(0, 16);
     if (pin) { pin.remove(); pin = null; }
     show("ok", demoMode
-      ? "Thanks! (Demo mode: the database isn't connected yet, so nothing was stored.)"
-      : "Thanks! Your report was sent. It helps us show where the canals need attention.");
+      ? t("Thanks! (Demo mode: the database isn't connected yet, so nothing was stored.)")
+      : t("Thanks! Your report was sent. It helps us show where the canals need attention."));
   } catch (err) {
     console.error(err);
-    show("err", "Sorry, sending failed. Please check your connection and try again.");
+    show("err", t("Sorry, sending failed. Please check your connection and try again."));
   } finally {
     button.disabled = false;
   }

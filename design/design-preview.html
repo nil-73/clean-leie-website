@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Leie design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Barlow+Semi+Condensed:wght@500&family=Young+Serif&family=Literata:opsz,wght@7..72,400&family=Kalam&family=Archivo:wdth,wght@62..125,400..800&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a type-and-colour specimen sheet, calm, three columns that each speak for themselves
+   IDEA: three paint-chip cards pinned side by side, each fully dressed in its own palette
+   PICTURE: the thesis line set large in each direction's display face
+   COLOUR and TYPE: the wrapper stays a quiet river-grey; every column uses only its own colours
+   LAYOUT: three equal columns above 960px, stacked on phones, recommended one first on phones */
+:root{color-scheme:light dark;--bg:light-dark(oklch(0.96 0.008 200),oklch(0.22 0.015 200));--ink:light-dark(oklch(0.25 0.02 200),oklch(0.93 0.01 200))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Karla",system-ui,sans-serif;overflow-x:clip}
+header{padding:clamp(28px,4vw,56px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+header h1{font:700 clamp(28px,4vw,40px)/1.1 "Karla",sans-serif;margin:0 0 .4em;text-wrap:balance}
+header p{max-width:62ch;margin:0 0 .6em}
+.thesis{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+.dir{background:var(--c-bg);color:var(--c-ink);border-radius:18px;padding:28px 24px 30px;display:flex;flex-direction:column;gap:18px;outline:1px solid color-mix(in oklch,var(--c-ink) 14%,transparent)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font:600 15px/1 "Karla",sans-serif;opacity:.75}
+.name{font-family:var(--f-util);font-size:20px;margin:0}
+.rec{background:var(--c-acc);color:var(--c-on);font:600 14px/1 "Karla",sans-serif;padding:7px 12px;border-radius:99px}
+.display{font-family:var(--f-disp);font-weight:var(--w-disp);font-stretch:var(--s-disp,100%);font-size:clamp(28px,2.7vw,36px);line-height:1.08;margin:0;text-wrap:balance}
+.body{font-family:var(--f-body);font-size:17px;line-height:var(--lh-body,1.55);margin:0}
+.util{font-family:var(--f-util);font-size:16px;margin:0;color:var(--c-mute)}
+.btn{align-self:flex-start;background:var(--c-acc);color:var(--c-on);font-family:var(--f-body);font-weight:700;font-size:16px;padding:12px 20px;border-radius:var(--r,10px);border:0;cursor:default}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.sw li{border-radius:10px;overflow:hidden;outline:1px solid color-mix(in oklch,var(--c-ink) 16%,transparent);font-size:13px;line-height:1.3}
+.sw i{display:block;height:54px}
+.sw span{display:block;padding:6px 8px;background:var(--c-bg)}
+.sw b{display:block;font-weight:600}
+.fonts{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.fonts dt{opacity:.7}.fonts dd{margin:0}
+.why{margin:0;padding-top:14px;border-top:1px solid color-mix(in oklch,var(--c-ink) 18%,transparent);font-size:16px}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px}
+/* 1 Willow and duckweed */
+.d1{--c-bg:oklch(0.965 0.018 145);--c-ink:oklch(0.26 0.045 195);--c-acc:oklch(0.55 0.16 142);--c-on:oklch(0.98 0.01 145);--c-mute:oklch(0.45 0.06 195);
+  --f-disp:"Gabarito",sans-serif;--w-disp:700;--f-body:"Atkinson Hyperlegible Next",sans-serif;--f-util:"Barlow Semi Condensed",sans-serif;--r:99px}
+/* 2 Field notebook */
+.d2{--c-bg:oklch(0.94 0.025 115);--c-ink:oklch(0.27 0.04 255);--c-acc:oklch(0.55 0.11 195);--c-on:oklch(0.97 0.015 115);--c-mute:oklch(0.48 0.03 255);
+  --f-disp:"Young Serif",serif;--w-disp:400;--f-body:"Literata",serif;--f-util:"Kalam",cursive;--lh-body:1.65;--r:4px}
+/* 3 Below the waterline */
+.d3{--c-bg:oklch(0.29 0.045 185);--c-ink:oklch(0.95 0.02 175);--c-acc:oklch(0.86 0.15 92);--c-on:oklch(0.25 0.04 185);--c-mute:oklch(0.78 0.04 170);
+  --f-disp:"Archivo",sans-serif;--w-disp:800;--s-disp:125%;--f-body:"Karla",sans-serif;--f-util:"Archivo",sans-serif;--r:12px}
+.d3 .util{font-stretch:75%}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Clean Leie: three design directions</h1>
+  <p class="thesis"><strong>Thesis:</strong> Algae is choking the Leie. Learn what it does, then help clear it.</p>
+  <p>Each card is shown in its own colours and fonts. They all come from the same scene: someone along the canal finds out what algae does to the river's plants and animals, then joins a cleanup.</p>
+</header>
+
+<main class="grid">
+  <section class="dir d1" aria-labelledby="n1">
+    <div class="top"><span class="num">Direction 1</span><span class="rec">Recommended</span></div>
+    <h2 class="name" id="n1">Willow and duckweed</h2>
+    <p class="display">Algae is choking the Leie. Learn what it does, then help clear it.</p>
+    <p class="body">When an algae bloom dies off, it uses up the oxygen in the water, and the fish, snails and water plants of the Leie suffocate.</p>
+    <p class="util">Seen near the Graslei, 14 July, 16:20</p>
+    <span class="btn">Report what you see</span>
+    <ul class="sw">
+      <li><i style="background:oklch(0.965 0.018 145)"></i><span><b>Willow mist</b>bg<br>0.965 0.018 145</span></li>
+      <li><i style="background:oklch(0.26 0.045 195)"></i><span><b>Riverbed</b>ink<br>0.26 0.045 195</span></li>
+      <li><i style="background:oklch(0.55 0.16 142)"></i><span><b>Duckweed</b>accent<br>0.55 0.16 142</span></li>
+      <li><i style="background:oklch(0.84 0.07 115)"></i><span><b>Reed</b>support<br>0.84 0.07 115</span></li>
+      <li><i style="background:oklch(0.48 0.07 200)"></i><span><b>Leie water</b>support<br>0.48 0.07 200</span></li>
+    </ul>
+    <dl class="fonts"><dt>Display</dt><dd>Gabarito Bold</dd><dt>Body</dt><dd>Atkinson Hyperlegible Next</dd><dt>Utility</dt><dd>Barlow Semi Condensed</dd></dl>
+    <p class="why">Bright and hopeful like Children &amp; Nature, but the one strong green is the duckweed itself, so the colour that says "act" is the problem you're acting on.</p>
+  </section>
+
+  <section class="dir d2" aria-labelledby="n2">
+    <div class="top"><span class="num">Direction 2</span></div>
+    <h2 class="name" id="n2">Field notebook</h2>
+    <p class="display">Algae is choking the Leie. Learn what it does, then help clear it.</p>
+    <p class="body">When an algae bloom dies off, it uses up the oxygen in the water, and the fish, snails and water plants of the Leie suffocate.</p>
+    <p class="util">Seen near the Graslei, 14 July, 16:20</p>
+    <span class="btn">Report what you see</span>
+    <ul class="sw">
+      <li><i style="background:oklch(0.94 0.025 115)"></i><span><b>Lichen paper</b>bg<br>0.94 0.025 115</span></li>
+      <li><i style="background:oklch(0.27 0.04 255)"></i><span><b>Gall ink</b>ink<br>0.27 0.04 255</span></li>
+      <li><i style="background:oklch(0.55 0.11 195)"></i><span><b>Blue-green</b>accent<br>0.55 0.11 195</span></li>
+      <li><i style="background:oklch(0.6 0.08 125)"></i><span><b>Moss</b>support<br>0.60 0.08 125</span></li>
+      <li><i style="background:oklch(0.55 0.02 255)"></i><span><b>Pencil</b>support<br>0.55 0.02 255</span></li>
+    </ul>
+    <dl class="fonts"><dt>Display</dt><dd>Young Serif</dd><dt>Body</dt><dd>Literata</dd><dt>Utility</dt><dd>Kalam (handwritten notes)</dd></dl>
+    <p class="why">Built on the moment of being informed: a naturalist's notebook that records each algae and plant, with handwritten notes on what it harms.</p>
+  </section>
+
+  <section class="dir d3" aria-labelledby="n3">
+    <div class="top"><span class="num">Direction 3</span></div>
+    <h2 class="name" id="n3">Below the waterline</h2>
+    <p class="display">Algae is choking the Leie. Learn what it does, then help clear it.</p>
+    <p class="body">When an algae bloom dies off, it uses up the oxygen in the water, and the fish, snails and water plants of the Leie suffocate.</p>
+    <p class="util">Seen near the Graslei, 14 July, 16:20</p>
+    <span class="btn">Report what you see</span>
+    <ul class="sw">
+      <li><i style="background:oklch(0.29 0.045 185)"></i><span><b>Deep Leie</b>bg<br>0.29 0.045 185</span></li>
+      <li><i style="background:oklch(0.95 0.02 175)"></i><span><b>Foam</b>ink<br>0.95 0.02 175</span></li>
+      <li><i style="background:oklch(0.86 0.15 92)"></i><span><b>Water-lily</b>accent<br>0.86 0.15 92</span></li>
+      <li><i style="background:oklch(0.5 0.09 150)"></i><span><b>Pondweed</b>support<br>0.50 0.09 150</span></li>
+      <li><i style="background:oklch(0.62 0.04 120)"></i><span><b>Silt</b>support<br>0.62 0.04 120</span></li>
+    </ul>
+    <dl class="fonts"><dt>Display</dt><dd>Archivo Expanded ExtraBold</dd><dt>Body</dt><dd>Karla</dd><dt>Utility</dt><dd>Archivo Condensed</dd></dl>
+    <p class="why">Puts you under the surface with the life the algae smothers. The only bright colour is the native yellow water-lily, the thing worth protecting.</p>
+  </section>
+</main>
+<footer><p>Reply with 1, 2 or 3. If you don't choose, I'll go with 1.</p></footer>
+</body>
+</html>

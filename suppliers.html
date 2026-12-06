@@ -4,29 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Local suppliers · Clean Leie</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,600&family=Kalam&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/notebook.css">
+<script>try{const r=document.documentElement;for(const k of["mode","text","calm","contrast","font"]){const v=localStorage.getItem(k);if(v)r.dataset[k]=v}}catch(e){}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="inner">
-      <a class="logo" href="index.html">Clean <span>Leie</span></a>
-      <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="algae.html">Algae guide</a>
-        <a href="suppliers.html" aria-current="page">Suppliers</a>
-        <a href="report.html">Report</a>
-        <a href="cleanup.html">Cleanup</a>
-      </nav>
-    </div>
-  </header>
+<nav class="tabbar" aria-label="Main">
+  <ul>
+    <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a></li>
+    <li><a href="algae.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 11 5 20 5c0 9-6 15-14 14z"/><path d="M5 19l7-7"/></svg><span>Algae</span></a></li>
+    <li><a href="report.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Report</span></a></li>
+    <li><a href="suppliers.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></svg><span>Suppliers</span></a></li>
+    <li><a href="cleanup.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0M10 12v5M14 12v5"/></svg><span>Clean up</span></a></li>
+  </ul>
+</nav>
+<div class="rail" aria-label="Settings" role="group">
+  <button class="tool" id="settings" type="button" aria-expanded="false" aria-controls="tools" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <div class="tools" id="tools">
+  <button class="tool" data-pref="text" data-on="large" type="button" aria-pressed="false" aria-label="Larger text" title="Larger text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8 5l5 14M4.8 14h6.4M14 19l3.5-9 3.5 9M15.2 16h4.6"/></svg></button>
+  <button class="tool" data-pref="calm" data-on="on" type="button" aria-pressed="false" aria-label="Calm motion" title="Calm motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 15h18"/></svg></button>
+  <button class="tool" data-pref="contrast" data-on="high" type="button" aria-pressed="false" aria-label="High contrast" title="High contrast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" class="fill"/></svg></button>
+  <button class="tool" data-pref="font" data-on="plain" type="button" aria-pressed="false" aria-label="Plain font" title="Plain font"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14M7 15 16.5 5.5a2.1 2.1 0 0 1 3 3L10 18H7z"/></svg></button>
+  <a class="tool" id="lang" href="nl/suppliers.html" hreflang="nl" lang="nl" aria-label="Nederlands" title="Nederlands"><span class="tl" aria-hidden="true">NL</span></a>
+  <button class="tool" id="mode" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</div>
+<div class="sheet">
+  <header>
+  <div class="wrap bar">
+    <a class="name" href="index.html">Clean Leie</a>
+    <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="algae.html">Algae guide</a></li>
+        <li><a href="suppliers.html" aria-current="page">Suppliers</a></li>
+        <li><a href="cleanup.html">Clean up yourself</a></li>
+        <li><a class="btn primary" href="report.html">Report what you see</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <section class="photo-hero small" style="--img:url('https://commons.wikimedia.org/wiki/Special:FilePath/Graslei_(Quai_aux_Herbes),_Ghent,_Belgium_(6853967668).jpg?width=1600')">
+  <main class="page" id="top">
+    <section class="photo-hero small">
       <div class="photo-hero-text">
         <p class="eyebrow">Local suppliers</p>
         <h1>Local suppliers</h1>
         <p >Where businesses along the canals can find what they need in summer.</p>
       </div>
+      <img class="hero-photo" src="assets/suppliers.jpg" alt="" width="1000" height="750">
       <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Graslei_(Quai_aux_Herbes),_Ghent,_Belgium_(6853967668).jpg">Swedish National Heritage Board, Wikimedia Commons</a>, public domain</p>
     </section>
 
@@ -76,8 +104,15 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    Clean Leie, a HOGENT E-lab student project · <a href="privacy.html">Privacy</a>
-  </footer>
+  <footer>
+  <div class="wrap">
+    <p style="margin:0">Clean Leie, a student project at HOGENT E-lab in Ghent. Contact: <span class="todo">team email to be added</span></p>
+    <p style="margin:0"><a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

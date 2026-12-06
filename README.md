@@ -9,8 +9,10 @@ suppliers.html   Local suppliers
 report.html      Report form (map + photo)  → js/report.js, js/config.js
 cleanup.html     Do-it-yourself cleanup guide
 privacy.html     GDPR privacy notice
-css/style.css    One stylesheet, mobile first
+css/notebook.css One stylesheet for every page (design system: design.md)
+js/site.js       Menu, header, motion (GSAP), settings, mobile tab bar and the home map
 img/             Put your own photos here
+nl/              Dutch versions of every page (same files, translated)
 supabase/schema.sql  Database table + security rules for reports
 ```
 
@@ -53,6 +55,6 @@ Until `config.js` is filled in, the form runs in demo mode: it shows a thank-you
 
 Netlify or Cloudflare Pages work the same way (drag-and-drop the folder) if you prefer.
 
-## Dutch version later
+## Dutch version
 
-Copy the pages into a `nl/` folder, translate the text, fix the `css/` and `js/` paths to `../css/` and `../js/`, and add a language link in the nav.
+Every page has a Dutch copy in `nl/` (paths point to `../css/`, `../js/`, `../assets/`). When you change text on an English page, change the same text in its `nl/` copy. The NL/EN button on the settings rail links each page to its other-language version.
