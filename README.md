@@ -7,7 +7,7 @@ index.html       Home
 algae.html       Algae guide
 suppliers.html   Local suppliers
 report.html      Report form (map + photo)  → js/report.js, js/config.js
-cleanup.html     Canoe cleanup action
+cleanup.html     Do-it-yourself cleanup guide
 privacy.html     GDPR privacy notice
 css/style.css    One stylesheet, mobile first
 img/             Put your own photos here
