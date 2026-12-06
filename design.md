@@ -158,7 +158,7 @@ Round icon buttons on the desk to the right of the notebook (on phones: a settin
 - Calm motion (switches off GSAP, Lenis, grain and every animation; in-page links jump instead of glide).
 - High contrast (pencil text becomes ink, stronger lines, no grain).
 - Plain font (Kalam notes and labels switch to Literata).
-- Language: "NL" for now only says Dutch pages are coming soon.
+- Language: "NL" / "EN" switches between the English pages and the Dutch pages in `/nl/`, keeping you on the same page.
 
 In-page links glide to their section with Lenis, unless calm motion or the device's reduced-motion setting is on.
 
