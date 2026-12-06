@@ -10,21 +10,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,600&family=Kalam&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-/* design.md "Field notebook", Step 5: real photos, Bold and kinetic motion with GSAP + Lenis, grain, magnetic primary button. */
+/* design.md "Field notebook" (grid-paper palette), Step 5: real photos, Bold and kinetic motion with GSAP + Lenis, grain, magnetic primary button. */
 :root{color-scheme:light dark;
-  --bg:light-dark(oklch(0.94 0.025 115),oklch(0.24 0.025 255));
-  --surface:light-dark(oklch(0.97 0.015 115),oklch(0.29 0.025 255));
-  --ink:light-dark(oklch(0.27 0.04 255),oklch(0.93 0.02 115));
-  --pencil:light-dark(oklch(0.48 0.03 255),oklch(0.75 0.02 115));
-  --line:light-dark(oklch(0.84 0.025 115),oklch(0.38 0.025 255));
-  --moss:light-dark(oklch(0.60 0.08 125),oklch(0.68 0.08 125));
-  --accent:light-dark(oklch(0.55 0.11 195),oklch(0.72 0.11 195));
-  --on-accent:light-dark(oklch(0.97 0.015 115),oklch(0.22 0.03 255));
+  --desk:light-dark(oklch(0.40 0.03 275),oklch(0.18 0.02 275));
+  --bg:light-dark(oklch(0.935 0.014 85),oklch(0.27 0.012 85));
+  --grid:light-dark(oklch(0.865 0.018 85),oklch(0.33 0.012 85));
+  --surface:light-dark(oklch(0.977 0.005 90),oklch(0.31 0.01 85));
+  --ink:light-dark(oklch(0.33 0.03 270),oklch(0.92 0.012 85));
+  --pencil:light-dark(oklch(0.50 0.025 270),oklch(0.76 0.015 85));
+  --line:light-dark(oklch(0.80 0.02 85),oklch(0.40 0.012 85));
+  --tape:light-dark(oklch(0.88 0.012 95 / .75),oklch(0.55 0.01 95 / .6));
+  --accent:light-dark(oklch(0.52 0.08 200),oklch(0.74 0.075 195));
+  --label:light-dark(oklch(0.76 0.07 195),oklch(0.52 0.07 200));
+  --on-accent:light-dark(oklch(0.977 0.005 90),oklch(0.22 0.02 270));
   --serif:"Young Serif",Georgia,serif;--hand:Kalam,"Comic Neue",cursive}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Literata,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
+body{margin:0;background:var(--desk);padding:clamp(8px,3vw,40px) clamp(6px,3vw,40px);color:var(--ink);font:400 17px/1.65 Literata,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -34,15 +37,23 @@ h2{font-size:clamp(24px,3.5vw,33px);line-height:1.15}
 h3{font-size:21px;line-height:1.3;font-weight:600;margin:0 0 8px}
 p{margin:0 0 16px;text-wrap:pretty}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
-section{padding:clamp(48px,8vw,112px) 0;border-top:1px solid var(--line)}
+section{padding:clamp(48px,8vw,112px) 0;border-top:1px dashed var(--line)}
+/* the notebook sheet: grid paper on a slate desk, spiral holes along the top */
+.sheet{position:relative;max-width:1240px;margin:0 auto;padding-top:30px;border-radius:6px;background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+  box-shadow:0 30px 60px -30px oklch(0.1 0.02 275 / .7)}
+.sheet::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-radius:6px 6px 0 0;
+  background:radial-gradient(circle at 50% 62%,var(--desk) 0 5px,transparent 5.5px) 6px 0/26px 30px repeat-x,var(--bg)}
+.sheet::after{content:"";position:absolute;top:-10px;left:6px;right:6px;height:22px;pointer-events:none;
+  background:radial-gradient(ellipse 4px 11px at 50% 50%,transparent 2.2px,light-dark(oklch(0.72 0.01 270),oklch(0.55 0.01 270)) 2.6px 3.8px,transparent 4.2px) 0 0/26px 22px repeat-x}
 .read{max-width:62ch}
 /* image placeholders stay until Step 4 */
-.eyebrow{font:400 18px/1.3 var(--hand);color:var(--pencil);margin:0 0 8px}
+.eyebrow{display:inline-block;font:400 19px/1.2 var(--hand);color:var(--ink);background:var(--label);padding:4px 14px 3px;margin:0 0 14px;transform:rotate(-1.5deg);box-shadow:0 2px 3px -2px oklch(0.2 0.02 270 / .5)}
 .hl{font-style:normal;text-decoration:underline wavy var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .todo{background:light-dark(oklch(0.93 0.08 100),oklch(0.4 0.06 100));padding:0 4px;border-radius:3px}
 .img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--line)}
 .map{aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;background:var(--bg);display:grid;place-items:center;color:var(--pencil);text-align:center;padding:16px;z-index:0}
-.map.leaflet-container{display:block;padding:0}
+.map.leaflet-container{display:block;padding:0}.map.leaflet-container>p{display:none}
 /* buttons */
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:12px 20px;border-radius:4px;font:600 17px/1.2 Literata,Georgia,serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -50,7 +61,7 @@ section{padding:clamp(48px,8vw,112px) 0;border-top:1px solid var(--line)}
 .btn.primary:hover{color:var(--on-accent);background:color-mix(in oklch,var(--accent) 88%,var(--ink))}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 /* header */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px dashed var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .name{font:400 21px/1 var(--serif);text-decoration:none}
 nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:24px}
@@ -67,9 +78,9 @@ nav a[aria-current]{text-decoration-thickness:2px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px)}
 .lede{font-size:18px;max-width:52ch}
 /* signature: specimen plate + margin note */
-.plate{position:relative;background:var(--surface);padding:14px 14px 16px;border-radius:4px;box-shadow:0 10px 24px -14px color-mix(in oklch,var(--ink) 55%,transparent);--r:-.6deg;transform:rotate(var(--r))}
+.plate{position:relative;background:var(--surface);padding:14px 14px 16px;border-radius:4px;box-shadow:0 12px 24px -14px oklch(0.25 0.03 270 / .55);--r:-.6deg;transform:rotate(var(--r))}
 .plate:nth-child(even){--r:.8deg}
-.plate::before,.plate::after{content:"";position:absolute;top:-10px;width:64px;height:22px;background:color-mix(in oklch,var(--moss) 35%,transparent)}
+.plate::before,.plate::after{content:"";position:absolute;top:-10px;width:64px;height:22px;background:var(--tape);box-shadow:0 1px 1px oklch(0.2 0.02 270 / .12)}
 .plate::before{left:18px;transform:rotate(-4deg)}.plate::after{right:18px;transform:rotate(5deg)}
 .slip{margin:12px 2px 0;font-size:15px;line-height:1.5}
 .slip b{display:block;font-size:17px}
@@ -90,7 +101,7 @@ nav a[aria-current]{text-decoration-thickness:2px}
 .warn{margin-top:14px;padding:10px 12px;background:color-mix(in oklch,var(--accent) 14%,var(--surface));border-left:2px solid var(--accent);font-size:15px;display:flex;gap:8px}
 .warn svg{flex:none;width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6;margin-top:2px}
 /* report band */
-.report{background:var(--surface)}
+.report .wrap>div:first-child{background:var(--surface);padding:clamp(20px,3vw,32px);border:1.5px dashed var(--line);border-radius:6px}
 .report .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .facts{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
 .facts dt{font-weight:600}.facts dd{margin:0}
@@ -99,7 +110,7 @@ nav a[aria-current]{text-decoration-thickness:2px}
 .suppliers li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;padding:18px 0;border-top:1px solid var(--line)}
 .suppliers li:last-child{border-bottom:1px solid var(--line)}
 .cleanup .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
-footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:15px;color:var(--pencil)}
+footer{border-top:1px dashed var(--line);padding:40px 0 56px;font-size:15px;color:var(--pencil)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .credits{flex-basis:100%;margin:0;font-size:13px;max-width:none}
 @media(max-width:900px){
@@ -128,6 +139,7 @@ nav a:not(.btn):hover{text-decoration-thickness:2px}
 </style>
 </head>
 <body>
+<div class="sheet">
 <header>
   <div class="wrap bar">
     <a class="name" href="#top">Clean Leie</a>
@@ -246,6 +258,7 @@ nav a:not(.btn):hover{text-decoration-thickness:2px}
     <p class="credits">Photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Water_blooms.JPG">algae bloom</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Eendekroos_dicht_bijeen.JPG">duckweed</a> (Barbarossa, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:FilamentousChlorophyceae_SaintJosephReunion.jpg">filamentous algae</a> (Channer, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Cyanobacteria_023.jpg">blue-green algae</a> (Lamiot, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Community_litter-picking_at_Waterways_-_geograph.org.uk_-_1740343.jpg">litter picking</a> (Bill Boaden, Geograph, CC BY-SA 2.0). Map: OpenStreetMap contributors.</p>
   </div>
 </footer>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -266,7 +279,7 @@ nav a:not(.btn):hover{text-decoration-thickness:2px}
     const m=L.map('map',{scrollWheelZoom:false}).setView([51.0555,3.7215],14);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
     [['Graslei',51.0545,3.7210],['Korenlei',51.0548,3.7200],['Gravensteen',51.0572,3.7208],['Lieve',51.0585,3.7175],['Coupure',51.0510,3.7135],['Portus Ganda',51.0553,3.7335]]
-      .forEach(([t,la,lo])=>L.circleMarker([la,lo],{radius:7,color:'oklch(0.27 0.04 255)',weight:2,fillColor:'oklch(0.55 0.11 195)',fillOpacity:.9}).addTo(m).bindTooltip(t));
+      .forEach(([t,la,lo])=>L.circleMarker([la,lo],{radius:7,color:'oklch(0.33 0.03 270)',weight:2,fillColor:'oklch(0.52 0.08 200)',fillOpacity:.9}).addTo(m).bindTooltip(t));
   }
 
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
