@@ -4,6 +4,13 @@
   b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
   n.addEventListener('click',e=>{if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
 
+  // light/dark mode: follows the device until the visitor picks one, then remembers it
+  const root=document.documentElement,modeBtn=document.getElementById('mode'),devDark=matchMedia('(prefers-color-scheme: dark)');
+  const isDark=()=>root.dataset.mode?root.dataset.mode==='dark':devDark.matches;
+  const showMode=()=>{const d=isDark();modeBtn.textContent=d?'Light mode':'Dark mode';modeBtn.setAttribute('aria-pressed',d)};
+  if(modeBtn){showMode();devDark.addEventListener('change',showMode);
+    modeBtn.addEventListener('click',()=>{root.dataset.mode=isDark()?'light':'dark';try{localStorage.setItem('mode',root.dataset.mode)}catch(e){}showMode()});}
+
   // header settles into a quiet bar once the hero is passed
   const head=document.querySelector('header'),hero=document.querySelector('.hero, .photo-hero');
   const io=new IntersectionObserver(([e])=>head.classList.toggle('settled',!e.isIntersecting),{rootMargin:'-64px 0px 0px 0px'});

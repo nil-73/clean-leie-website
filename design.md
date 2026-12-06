@@ -42,7 +42,7 @@ Nil's palette (6 December 2026): lichen paper, gall ink, blue-green, moss and pe
 | Moss | `--moss` (labels, tape, link underlines, warnings, numbers, map pins) | `0.60 0.08 125` |
 | Pencil | `--pencil` (support: notes, captions) | `0.55 0.02 255` |
 
-**Derived roles** (tints of the five, no new hues). The site is light only: it always shows lichen paper, even when the visitor's device is in dark mode (Nil, 6 December 2026). The dark column is kept for reference only.
+**Derived roles** (tints of the five, no new hues). The site follows the device's light or dark setting by default, and a "Dark mode" / "Light mode" button in the header lets visitors switch. Their choice is remembered on that device (Nil, 6 December 2026).
 
 | Role | Use | Light | Dark ("the same notebook by lamplight") |
 |---|---|---|---|

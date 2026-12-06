@@ -1,6 +1,6 @@
 
 /* Clean Leie: one stylesheet for every page, from design.md "Field notebook". Mobile first. */
-:root{color-scheme:light;
+:root{color-scheme:light dark;
   --desk:light-dark(oklch(0.86 0.035 115),oklch(0.17 0.02 255));
   --bg:light-dark(oklch(0.94 0.025 115),oklch(0.24 0.025 255));
   --grid:light-dark(oklch(0.875 0.03 115),oklch(0.30 0.025 255));
@@ -14,7 +14,9 @@
   --label:light-dark(oklch(0.82 0.07 125),oklch(0.48 0.07 125));
   --on-accent:light-dark(oklch(0.97 0.015 115),oklch(0.22 0.03 255));
   --serif:"Young Serif",Georgia,serif;--hand:Kalam,"Comic Neue",cursive}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the visitor's own choice from the mode button wins over the device setting */
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;overflow-x:clip}
 body{margin:0;background:var(--desk);padding:clamp(8px,3vw,40px) clamp(6px,3vw,40px);color:var(--ink);font:400 17px/1.65 Literata,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
@@ -192,3 +194,10 @@ form .btn{background:var(--accent);border-color:var(--accent);color:var(--on-acc
 .photo-hero{border-top:0}
 .check{display:block;position:relative;padding-left:30px;font-weight:400}
 .check input{position:absolute;left:0;top:4px}
+
+/* light/dark mode button in the header */
+.bar{flex-wrap:nowrap}
+.bar .name{margin-right:auto}
+#mode,.bar .name{white-space:nowrap}
+#mode{min-height:40px;padding:8px 12px;font-size:15px;font-weight:400;border-color:var(--line)}
+@media(max-width:420px){.bar{gap:8px}#mode,#menu{padding:8px 10px;font-size:15px}.bar .name{font-size:19px}}
