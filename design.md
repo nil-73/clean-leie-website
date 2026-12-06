@@ -134,7 +134,7 @@ Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built
 - The hero specimen plate drops in from above, rotated, and settles at its resting angle.
 - The pencil arrow on the plate then draws itself (600ms).
 
-**On scroll:** only the hero is scrubbed to the scroll position (it slides up and fades, its photo has a gentle parallax). Everything else plays **once** when it enters and then costs nothing while scrolling:
+**On scroll:** only the hero is scrubbed to the scroll position (it slides up and fades, its photo has a gentle parallax). Everything else plays when it enters from below and resets when it drops back out of view, so it replays every time; none of it is tied to each scroll frame:
 - "Why it harms the river" is **pinned**: its heading stays fixed on the left while each harm slides in from the right.
 - Specimen plates and cards are "pinned up": they rise from below with a tilt and settle at their resting angle.
 - Section headings rise 40px and fade in. No scaling of text, because scaled text is re-drawn every frame.

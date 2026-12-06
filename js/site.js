@@ -58,12 +58,12 @@
     }
     // inner pages: the page title rises in once
     if(document.querySelector('.photo-hero-text'))gsap.from('.photo-hero-text > *',{y:40,opacity:0,duration:.8,ease,stagger:.1});
-    // one-time reveals: they run once on entry, then cost nothing while scrolling
-    gsap.utils.toArray('.rows li').forEach(li=>gsap.from(li,{x:120,opacity:0,duration:.8,ease,scrollTrigger:{trigger:li,start:'top 88%',once:true}}));
+    // reveals play on entry and reset once the element drops back below the screen, so they replay; no per-frame scrubbing
+    gsap.utils.toArray('.rows li').forEach(li=>gsap.from(li,{x:120,opacity:0,duration:.8,ease,scrollTrigger:{trigger:li,start:'top 88%',toggleActions:'play none none reset'}}));
     // specimen plates drop into the notebook
-    gsap.utils.toArray('.specimens .plate, .cards > .card').forEach((pl,i)=>gsap.from(pl,{y:120,rotation:i%2?9:-7,opacity:0,duration:.9,ease:'back.out(1.3)',scrollTrigger:{trigger:pl,start:'top 92%',once:true}}));
+    gsap.utils.toArray('.specimens .plate, .cards > .card').forEach((pl,i)=>gsap.from(pl,{y:120,rotation:i%2?9:-7,opacity:0,duration:.9,ease:'back.out(1.3)',scrollTrigger:{trigger:pl,start:'top 92%',toggleActions:'play none none reset'}}));
     // section headings rise into place
-    gsap.utils.toArray('section h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.7,ease,scrollTrigger:{trigger:h,start:'top 90%',once:true}}));
+    gsap.utils.toArray('section h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.7,ease,scrollTrigger:{trigger:h,start:'top 90%',toggleActions:'play none none reset'}}));
   }
 
   // magnetic primary button: a small pull toward the pointer, mouse only
