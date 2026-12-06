@@ -7,7 +7,7 @@
   // light/dark mode: follows the device until the visitor picks one, then remembers it
   const root=document.documentElement,modeBtn=document.getElementById('mode'),devDark=matchMedia('(prefers-color-scheme: dark)');
   const isDark=()=>root.dataset.mode?root.dataset.mode==='dark':devDark.matches;
-  const showMode=()=>{const d=isDark();modeBtn.textContent=d?'Light mode':'Dark mode';modeBtn.setAttribute('aria-pressed',d)};
+  const showMode=()=>{const d=isDark(),t=d?'Light mode':'Dark mode';modeBtn.setAttribute('aria-label',t);modeBtn.title=t;modeBtn.setAttribute('aria-pressed',d)};
   if(modeBtn){showMode();devDark.addEventListener('change',showMode);
     modeBtn.addEventListener('click',()=>{root.dataset.mode=isDark()?'light':'dark';try{localStorage.setItem('mode',root.dataset.mode)}catch(e){}showMode()});}
 

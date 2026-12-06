@@ -198,6 +198,17 @@ form .btn{background:var(--accent);border-color:var(--accent);color:var(--on-acc
 /* light/dark mode button in the header */
 .bar{flex-wrap:nowrap}
 .bar .name{margin-right:auto}
-#mode,.bar .name{white-space:nowrap}
-#mode{min-height:40px;padding:8px 12px;font-size:15px;font-weight:400;border-color:var(--line)}
-@media(max-width:420px){.bar{gap:8px}#mode,#menu{padding:8px 10px;font-size:15px}.bar .name{font-size:19px}}
+.bar .name{white-space:nowrap}
+
+
+/* settings rail: icon buttons on the desk, outside the notebook page */
+.rail{position:fixed;z-index:60;top:50%;right:max(10px,calc((100vw - 1240px) / 2 - 64px));transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.tool{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 6px 14px -8px oklch(0.2 0.03 255 / .6);transition:transform .15s ease-out}
+.tool:hover{transform:rotate(-12deg)}
+.tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tool .ic-moon{fill:currentColor;stroke:none}
+#mode .ic-sun,#mode[aria-pressed=true] .ic-moon{display:none}
+#mode[aria-pressed=true] .ic-sun{display:block}
+/* keep a desk margin wide enough for the rail */
+@media(min-width:701px) and (max-width:1400px){body{padding-right:72px}}
+@media(max-width:700px){.rail{top:auto;bottom:14px;right:14px;transform:none}}
