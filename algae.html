@@ -4,29 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Algae guide · Clean Leie</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,600&family=Kalam&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/notebook.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="inner">
-      <a class="logo" href="index.html">Clean <span>Leie</span></a>
-      <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="algae.html" aria-current="page">Algae guide</a>
-        <a href="suppliers.html">Suppliers</a>
-        <a href="report.html">Report</a>
-        <a href="cleanup.html">Cleanup</a>
-      </nav>
-    </div>
-  </header>
+<div class="sheet">
+  <header>
+  <div class="wrap bar">
+    <a class="name" href="index.html">Clean Leie</a>
+    <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="algae.html" aria-current="page">Algae guide</a></li>
+        <li><a href="suppliers.html">Suppliers</a></li>
+        <li><a href="cleanup.html">Clean up yourself</a></li>
+        <li><a class="btn primary" href="report.html">Report what you see</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <section class="photo-hero small" style="--img:url('https://commons.wikimedia.org/wiki/Special:FilePath/Water_blooms.JPG?width=1600')">
+  <main class="page" id="top">
+    <section class="photo-hero small">
       <div class="photo-hero-text">
         <p class="eyebrow">Algae guide</p>
         <h1>What's that green stuff in the canal?</h1>
         <p >Three things cause most of the green water in Ghent. Here's how to tell them apart and which one to watch out for.</p>
       </div>
+      <img class="hero-photo" src="assets/hero.jpg" alt="" width="1000" height="750">
       <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Water_blooms.JPG">Wikimedia Commons</a>, public domain</p>
     </section>
 
@@ -36,7 +43,7 @@
     <div class="cards three">
       <article class="card">
         <figure class="photo">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eendekroos_dicht_bijeen.JPG?width=800" alt="Duckweed covering the water surface with tiny round green leaves" loading="lazy">
+          <img src="assets/duckweed.jpg" alt="Duckweed covering the water surface with tiny round green leaves" loading="lazy">
           <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Eendekroos_dicht_bijeen.JPG">Barbarossa, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
         </figure>
         <h2>Duckweed <i>(kroos)</i></h2>
@@ -112,8 +119,16 @@
     </ul>
   </main>
 
-  <footer class="site-footer">
-    Clean Leie, a HOGENT E-lab student project · <a href="privacy.html">Privacy</a>
-  </footer>
+  <footer>
+  <div class="wrap">
+    <p style="margin:0">Clean Leie, a student project at HOGENT E-lab in Ghent. Contact: <span class="todo">team email to be added</span></p>
+    <p style="margin:0"><a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

@@ -1,134 +1,201 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clean Leie: help for businesses along Ghent's canals</title>
-  <meta name="description" content="Practical help with algae and pollution for boat companies, restaurants and cafés along Ghent's canals.">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Leie: algae and pollution in Ghent's canals</title>
+<meta name="description" content="Algae is choking the Leie. Learn what it does, then help clear it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,600&family=Kalam&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/notebook.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="inner">
-      <a class="logo" href="index.html">Clean <span>Leie</span></a>
-      <nav class="site-nav">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="algae.html">Algae guide</a>
-        <a href="suppliers.html">Suppliers</a>
-        <a href="report.html">Report</a>
-        <a href="cleanup.html">Cleanup</a>
-      </nav>
-    </div>
-  </header>
+<div class="sheet">
+<header>
+  <div class="wrap bar">
+    <a class="name" href="index.html" aria-current="page">Clean Leie</a>
+    <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="algae.html">Algae guide</a></li>
+        <li><a href="suppliers.html">Suppliers</a></li>
+        <li><a href="cleanup.html">Clean up yourself</a></li>
+        <li><a class="btn primary" href="report.html">Report what you see</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <section class="photo-hero" style="--img:url('https://commons.wikimedia.org/wiki/Special:FilePath/Gent_Graslei_Panorama_R01.jpg?width=1600')">
-      <div class="photo-hero-text">
-        <p class="eyebrow">A Europe-wide problem, getting worse every year</p>
-        <h1>Green, smelly canals are not just a Ghent problem.</h1>
-        <p>Across Europe, most rivers and canals are not healthy. Fertilizer runoff feeds algae, and a warming climate makes blooms stronger and longer. Businesses along Ghent's canals pay the price every summer.</p>
-        <a class="btn" href="report.html">Report a problem</a>
-        <a class="btn ghost" href="#why">Why it's getting worse</a>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Ghent's canals, every summer</p>
+      <h1>Algae is choking the Leie. Learn what it does, then help clear it.</h1>
+      <p class="lede">When algae spreads over Ghent's canals it blocks the light for water plants, and when it dies it uses up the oxygen that fish and snails need to breathe. This site shows you how to recognise it, report it and clear it safely, for the businesses on the water and everyone who lives along it.</p>
+      <div class="actions">
+        <a class="btn primary" href="report.html">Report what you see</a>
+        <a class="btn" href="#recognise">Recognise the algae</a>
       </div>
-      <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Gent_Graslei_Panorama_R01.jpg">Marc Ryckaert, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
-    </section>
-
-    <section class="mission">
-      <p class="label">Our mission</p>
-      <p class="statement">Give the businesses along Ghent's canals practical help with algae and pollution, and get people involved in cleaning the river.</p>
-    </section>
-
-    <div class="photo-cards">
-      <a class="photo-card" href="algae.html">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Efflorescence_verte_6_Cyanobacteria.JPG?width=800" alt="Green algae bloom on the surface of the water" loading="lazy">
-        <div><h2>Algae guide</h2><p>Duckweed, filamentous algae or blue-green algae? Learn which one is dangerous.</p><span class="more">Learn more</span></div>
-      </a>
-      <a class="photo-card" href="suppliers.html">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gent_Korenlei_2.jpg?width=800" alt="The Korenlei along the Leie in Ghent" loading="lazy">
-        <div><h2>Local suppliers</h2><p>Motor cleaning, boat filters and odour solutions in Ghent, in one neutral list.</p><span class="more">Find help</span></div>
-      </a>
-      <a class="photo-card" href="report.html">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Canal-pollution.jpg?width=800" alt="Trash floating in a canal" loading="lazy">
-        <div><h2>Report a problem</h2><p>Seen algae, trash or a bad smell on the water? Tell us where in one minute.</p><span class="more">Report now</span></div>
-      </a>
-      <a class="photo-card" href="cleanup.html">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Community_litter-picking_at_Waterways_-_geograph.org.uk_-_1740343.jpg?width=800" alt="Volunteers picking litter at a waterway" loading="lazy">
-        <div><h2>Clean up yourself</h2><p>How to safely pick trash and algae from the canals, and where to dispose of it.</p><span class="more">Read the guide</span></div>
-      </a>
     </div>
-    <p class="credit-list">Card photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Efflorescence_verte_6_Cyanobacteria.JPG">algae</a> (Lamiot, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Gent_Korenlei_2.jpg">Korenlei</a> (Zairon, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Canal-pollution.jpg">trash</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Community_litter-picking_at_Waterways_-_geograph.org.uk_-_1740343.jpg">litter picking</a> (Bill Boaden, Geograph, CC BY-SA 2.0).</p>
+    <figure class="plate" style="margin:0">
+      <img class="img" src="assets/hero.jpg" alt="A thick green algae bloom covering still water" loading="eager" width="1600" height="1200">
+      <figcaption class="slip"><b>Algae bloom</b>Still, warm water turned bright green</figcaption>
+      <p class="note"><svg class="draw" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 34c12-4 26-14 44-28M38 5l11 1-3 10"/></svg><span>a thick layer <em class="hl">kills</em> fish</span></p>
+    </figure>
+  </div>
 
-    <section class="photo-band" aria-labelledby="facts" style="--img:url('https://commons.wikimedia.org/wiki/Special:FilePath/Water_blooms.JPG?width=1600')">
-      <p class="label">The numbers</p>
-      <h2 id="facts">This is happening all over Europe</h2>
-      <div class="facts">
-        <div class="fact">
-          <b>37%</b>
-          <p>Only 37% of Europe's surface waters are in good or high ecological health. <a href="#s1" class="cite">[1]</a></p>
-        </div>
-        <div class="fact">
-          <b>#1</b>
-          <p>Agriculture is the biggest pressure on Europe's rivers and lakes, through nutrients and pesticides. <a href="#s1" class="cite">[1]</a></p>
-        </div>
-        <div class="fact">
-          <b>2&times;</b>
-          <p>Since the 1980s, Europe has warmed twice as fast as the global average: the fastest-warming continent. <a href="#s2" class="cite">[2]</a></p>
-        </div>
-        <div class="fact">
-          <b>2 in 3</b>
-          <p>Of 71 large lakes tracked by satellite since the 1980s, more than two in three got more intense algae blooms. <a href="#s3" class="cite">[3]</a></p>
-        </div>
+
+  <section id="numbers">
+    <div class="wrap">
+      <div class="read">
+        <p class="eyebrow">The numbers</p>
+        <h2>This is happening all over Europe</h2>
+        <p>Green, smelly canals are not just a Ghent problem. Fertilizer runoff feeds algae, and a warming climate makes blooms stronger and longer.</p>
       </div>
-      <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Water_blooms.JPG">Wikimedia Commons</a>, public domain</p>
-    </section>
+      <ul class="figures">
+        <li><b>37%</b><span>Only 37% of Europe's surface waters are in good or high ecological health. <a href="#s1" class="cite">[1]</a></span></li>
+        <li><b>#1</b><span>Agriculture is the biggest pressure on Europe's rivers and lakes, through nutrients and pesticides. <a href="#s1" class="cite">[1]</a></span></li>
+        <li><b>2&times;</b><span>Since the 1980s, Europe has warmed twice as fast as the global average: the fastest-warming continent. <a href="#s2" class="cite">[2]</a></span></li>
+        <li><b>2 in 3</b><span>Of 71 large lakes tracked by satellite since the 1980s, more than two in three got more intense algae blooms. <a href="#s3" class="cite">[3]</a></span></li>
+      </ul>
+    </div>
+  </section>
 
-    <section id="why" aria-labelledby="why-h">
-      <p class="label">The cause</p>
-      <h2 id="why-h">Why it gets worse each year</h2>
+  <section id="why">
+    <div class="wrap pin">
+      <div>
+        <p class="eyebrow">Why it matters</p>
+        <h2>What algae does to the river</h2>
+        <p>In autumn 2026 duckweed covered the Leie for weeks. Boat engines overheated on clogged filters, and one Ghent boat company stopped its long tours (<a href="https://www.vrt.be/vrtnws/nl/2026/10/05/eendenkroos-gent-rondvaarten-bootjes-toerisme-hinder-klimaat-wat/">VRT, 5 Oct 2026</a>).</p>
+      </div>
+      <ul class="rows">
+        <li><div><h3>It takes the oxygen</h3><p>A thick green layer cuts the water off from the air. When the algae dies and rots, it uses up even more oxygen, and fish and snails suffocate.</p></div><p class="note"><span>fish run out of <em class="hl">air</em></span></p></li>
+        <li><div><h3>It blocks the light</h3><p>Mats of algae shade the water plants underneath. Without light they die back, and the small animals that live among them lose their shelter.</p></div><p class="note"><span>plants below go <em class="hl">dark</em></span></p></li>
+        <li><div><h3>Some of it is toxic</h3><p>Blue-green algae are bacteria that make toxins. They can make people and animals ill, so stay out of the water and keep your dog out too.</p></div><p class="note"><span>keep your <em class="hl">dog</em> out</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="cause">
+    <div class="wrap read">
+      <p class="eyebrow">The cause</p>
+      <h2>Why it gets worse each year</h2>
       <ol class="chain">
         <li><b>Fertilizer runs off the fields.</b> Nitrates and phosphates from farms wash into rivers and flow downstream into Ghent. <a href="#s1" class="cite">[1]</a></li>
         <li><b>The water gets warmer.</b> 2024 was Europe's warmest year on record, and slow, shallow canals warm up fast in summer. <a href="#s2" class="cite">[2]</a></li>
         <li><b>Blooms grow bigger and last longer.</b> Warm, nutrient-rich water favours blue-green algae, which are blooming more often, more widely and for longer around the world. <a href="#s4" class="cite">[4]</a> <a href="#s5" class="cite">[5]</a></li>
       </ol>
       <p class="alert">Cutting fertilizer alone may not be enough: in the satellite study, only the lakes that warmed the least kept their improvements. <a href="#s3" class="cite">[3]</a></p>
-    </section>
+    </div>
+  </section>
 
-    <section class="split" aria-labelledby="ghent">
-      <figure>
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gent_-_Graslei_Korenlei_1.jpg?width=1000" alt="Historic guild houses along the Graslei and Korenlei in Ghent" loading="lazy">
-        <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Gent_-_Graslei_Korenlei_1.jpg">LimoWreck, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
-      </figure>
-      <div>
-        <p class="label">Here in Ghent</p>
-        <h2 id="ghent">What it means along Ghent's canals</h2>
-        <p>In warm weather algae and duckweed grow fast in Ghent's slow canals: boat motors clog, terraces smell, and maintenance costs come back every summer with no clear place to find help. Clean Leie brings that help together.</p>
-        <a class="btn" href="algae.html">Read the algae guide</a>
+  <section id="recognise">
+    <div class="wrap">
+      <div class="read">
+        <p class="eyebrow">Field guide</p>
+        <h2>Three things turn the canals green</h2>
+        <p>Only one of them is dangerous to touch. Here's how to tell them apart from the quay.</p>
       </div>
-    </section>
+      <div class="specimens">
+        <figure class="plate" style="margin:0"><img class="img" src="assets/duckweed.jpg" alt="Duckweed: tiny round green leaves packed together on the water" loading="lazy" width="1600" height="1200"><figcaption class="slip"><b>Duckweed (kroos)</b>A floating plant, not an algae. Not harmful to touch.</figcaption></figure>
+        <figure class="plate" style="margin:0"><img class="img" src="assets/filamentous.jpg" alt="Bright green threads of filamentous algae on wet stones" loading="lazy" width="1600" height="1200"><figcaption class="slip"><b>Filamentous algae</b>Slimy green threads on walls, docks and hulls. Not toxic.</figcaption></figure>
+        <figure class="plate" style="margin:0"><img class="img" src="assets/blue-green.jpg" alt="A blue-green algae bloom forming green swirls and scum on the water" loading="lazy" width="1600" height="1200"><figcaption class="slip"><b>Blue-green algae (blauwalg)</b>Looks like pea soup or spilled green paint.</figcaption>
+          <p class="warn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 1.5 17.5h17zM10 8v4.5M10 14.8v.2"/></svg><span><b>Warning.</b> It can be toxic. Keep people and pets out of the water and report it.</span></p></figure>
+      </div>
+      <a class="btn" href="algae.html">Open the algae guide</a>
+    </div>
+  </section>
 
-    <section class="cta-band">
-      <p class="label">Take action</p>
-      <h2>Seen algae, trash or a bad smell?</h2>
-      <p>Every report helps us show where the problems are. No account needed.</p>
-      <a class="btn light" href="report.html">Report a problem</a>
-      <a class="btn ghost" href="cleanup.html">Clean up yourself</a>
-    </section>
 
-    <section class="sources" aria-labelledby="sources-h">
-      <h2 id="sources-h">Sources</h2>
+  <section id="ghent">
+    <div class="wrap split">
+      <figure class="plate" style="margin:0"><img class="img" src="assets/ghent.jpg" alt="Historic guild houses along the Graslei and Korenlei in Ghent" loading="lazy" width="1000" height="750"><figcaption class="slip"><b>Graslei and Korenlei</b>The heart of Ghent's canal trade</figcaption></figure>
+      <div class="read">
+        <p class="eyebrow">Here in Ghent</p>
+        <h2>What it means along Ghent's canals</h2>
+        <p>In warm weather algae and duckweed grow fast in Ghent's slow canals: boat motors clog, terraces smell, and maintenance costs come back every summer with no clear place to find help. Clean Leie brings that help together.</p>
+        <p class="note"><span>our <em class="hl">mission</em>: practical help for the businesses on the water, and more people cleaning the river</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="report" id="report">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Report</p>
+        <h2>Seen algae, trash or a bad smell?</h2>
+        <p>Tell us the spot and what you saw. It takes about a minute, and you don't need an account or an email address.</p>
+        <a class="btn primary" href="report.html">Report what you see</a>
+        <dl class="facts">
+          <dt>When</dt><dd>Any time, straight from your phone at the water</dd>
+          <dt>Where</dt><dd>Anywhere on Ghent's canals and the Leie, from Portus Ganda to the Coupure</dd>
+          <dt>Privacy</dt><dd>Email is optional. <a href="privacy.html">How we handle your report</a></dd>
+        </dl>
+      </div>
+      <div class="map home-map" id="map" role="img" aria-label="Map of Ghent's canals with the spots people report most: Graslei, Korenlei, Gravensteen, Lieve, Coupure and Portus Ganda"><p>Graslei, Korenlei, Gravensteen, Lieve, Coupure, Portus Ganda</p></div>
+    </div>
+  </section>
+
+  <section id="suppliers">
+    <div class="wrap">
+      <div class="read">
+        <p class="eyebrow">For businesses</p>
+        <h2>Local help for businesses on the water</h2>
+        <p>Who services boat engines and sells professional cleaning products in and around Ghent. Public information only. Nobody pays to be listed.</p>
+      </div>
+      <ul class="suppliers">
+        <li><b>Ghent Marine Center</b><span>Outboard service and parts. Durmakker 6-i, Evergem</span></li>
+        <li><b>Elektro-Zeeland / Battery Street Gent</b><span>Boat repair and maintenance. Voormuide 95, Gent</span></li>
+        <li><b>Christeyns</b><span>Professional cleaning and hygiene products. Afrikalaan 182, Gent</span></li>
+      </ul>
+      <a class="btn" href="suppliers.html">See all suppliers</a>
+    </div>
+  </section>
+
+  <section class="cleanup" id="cleanup">
+    <div class="wrap">
+      <img class="img" src="assets/cleanup.jpg" alt="Volunteers picking litter from the bank of a waterway" loading="lazy" width="1600" height="1200">
+      <div class="read">
+        <p class="eyebrow">Do it yourself</p>
+        <h2>Clean up a stretch yourself</h2>
+        <p>Register your spot on the Mooimakers map, bring gloves and a grabber, and stay on the quay. Drained duckweed can go in your GFT bin. Leave blue-green algae alone and report it.</p>
+        <a class="btn" href="cleanup.html">Read the cleanup guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sources" id="sources">
+    <div class="wrap">
+      <p class="eyebrow">Sources</p>
+      <h2>Where these facts come from</h2>
       <ol>
         <li id="s1">European Environment Agency (2024). <a href="https://www.eea.europa.eu/en/analysis/publications/europes-state-of-water-2024"><i>Europe's state of water 2024: the need for improved water resilience</i></a>, EEA Report 07/2024. Data for 2015&ndash;2021.</li>
         <li id="s2">Copernicus Climate Change Service and WMO (2025). <a href="https://climate.copernicus.eu/esotc/2024"><i>European State of the Climate 2024</i></a>.</li>
         <li id="s3">Ho, J. C., Michalak, A. M. &amp; Pahlevan, N. (2019). Widespread global increase in intense lake phytoplankton blooms since the 1980s. <a href="https://doi.org/10.1038/s41586-019-1648-7"><i>Nature</i> 574, 667&ndash;670</a>. Summary by <a href="https://science.nasa.gov/missions/landsat/lakes-worldwide-are-experiencing-more-severe-algal-blooms-30-years-of-landsat-data-shows/">NASA</a>.</li>
         <li id="s4">Huisman, J., Codd, G. A., Paerl, H. W. et al. (2018). Cyanobacterial blooms. <a href="https://doi.org/10.1038/s41579-018-0040-1"><i>Nature Reviews Microbiology</i> 16, 471&ndash;483</a>.</li>
         <li id="s5">Paerl, H. W. &amp; Huisman, J. (2008). Blooms like it hot. <a href="https://doi.org/10.1126/science.1155398"><i>Science</i> 320, 57&ndash;58</a>.</li>
+        <li id="s6">VRT NWS (5 October 2026). <a href="https://www.vrt.be/vrtnws/nl/2026/10/05/eendenkroos-gent-rondvaarten-bootjes-toerisme-hinder-klimaat-wat/">Gentse rederij stopt met lange rondvaarten</a> (Dutch).</li>
       </ol>
       <p class="hint">Clean Leie is a student project by HOGENT E-lab students. It is not run by the City of Ghent.</p>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer class="site-footer">
-    Clean Leie, a HOGENT E-lab student project · <a href="privacy.html">Privacy</a>
-  </footer>
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Clean Leie, a student project at HOGENT E-lab in Ghent. Contact: <span class="todo">team email to be added</span></p>
+    <p style="margin:0"><a href="privacy.html">Privacy</a></p>
+    <p class="credits">Photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Water_blooms.JPG">algae bloom</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Eendekroos_dicht_bijeen.JPG">duckweed</a> (Barbarossa, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:FilamentousChlorophyceae_SaintJosephReunion.jpg">filamentous algae</a> (Channer, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Cyanobacteria_023.jpg">blue-green algae</a> (Lamiot, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Community_litter-picking_at_Waterways_-_geograph.org.uk_-_1740343.jpg">litter picking</a> (Bill Boaden, Geograph, CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Gent_-_Graslei_Korenlei_1.jpg">Graslei and Korenlei</a> (LimoWreck, CC BY-SA 3.0). Map: OpenStreetMap contributors.</p>
+  </div>
+</footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
