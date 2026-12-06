@@ -30,23 +30,23 @@ This is the source of truth for how the Clean Leie website looks, reads and move
 
 ## 3. Palette (OKLCH, named roles)
 
-Nil's palette (6 December 2026): lichen paper, gall ink, blue-green, moss and pencil, laid out as a notebook. The site is a sheet of lichen-tinted grid paper on an ink-blue desk, with spiral holes along the top, moss-tinted tape on the photos and blue-green washi labels. Blue-green is the only saturated colour.
+Nil's palette (6 December 2026): lichen paper, gall ink, blue-green, moss and pencil, laid out as a notebook. Nil's roles: **lichen paper is the background, gall ink is the text, blue-green is for buttons**, and moss and pencil are for everything else. The site is a sheet of lichen grid paper on a deeper lichen desk, with spiral holes along the top, moss tape on the photos and moss washi labels.
 
 **The five core colours**
 
 | Name | Role | OKLCH |
 |---|---|---|
-| Lichen paper | `--bg` | `0.94 0.025 115` |
-| Gall ink | `--ink` | `0.27 0.04 255` |
-| Blue-green | `--accent` | `0.55 0.11 195` |
-| Moss | `--moss` (support: tape on photos) | `0.60 0.08 125` |
+| Lichen paper | `--bg` (background) | `0.94 0.025 115` |
+| Gall ink | `--ink` (text) | `0.27 0.04 255` |
+| Blue-green | `--accent` (buttons) | `0.55 0.11 195` |
+| Moss | `--moss` (labels, tape, link underlines, warnings, numbers, map pins) | `0.60 0.08 125` |
 | Pencil | `--pencil` (support: notes, captions) | `0.55 0.02 255` |
 
 **Derived roles** (tints of the five, no new hues)
 
 | Role | Use | Light | Dark ("the same notebook by lamplight") |
 |---|---|---|---|
-| `--desk` | Desk around the sheet (deep gall ink) | `oklch(0.30 0.035 255)` | `oklch(0.17 0.02 255)` |
+| `--desk` | Desk around the sheet (deeper lichen) | `oklch(0.86 0.035 115)` | `oklch(0.17 0.02 255)` |
 | `--bg` | Grid paper | `oklch(0.94 0.025 115)` | `oklch(0.24 0.025 255)` |
 | `--grid` | Grid lines, 24px squares | `oklch(0.875 0.03 115)` | `oklch(0.30 0.025 255)` |
 | `--surface` | Clean sheet: photo plates, cards, form fields | `oklch(0.97 0.015 115)` | `oklch(0.29 0.025 255)` |
@@ -54,16 +54,16 @@ Nil's palette (6 December 2026): lichen paper, gall ink, blue-green, moss and pe
 | `--pencil` | Notes, captions, muted text | `oklch(0.55 0.02 255)` | `oklch(0.75 0.02 115)` |
 | `--line` | Dashed and ruled lines | `oklch(0.82 0.03 115)` | `oklch(0.38 0.025 255)` |
 | `--tape` | Tape on photos (moss at 35%) | `oklch(0.60 0.08 125 / .35)` | `oklch(0.68 0.08 125 / .35)` |
-| `--accent` | Primary button, focus ring, link underline | `oklch(0.55 0.11 195)` | `oklch(0.72 0.11 195)` |
-| `--label` | Washi-tape section labels (light accent tint) | `oklch(0.80 0.08 195)` | `oklch(0.50 0.09 195)` |
+| `--accent` | Buttons, selected form choices, focus ring | `oklch(0.55 0.11 195)` | `oklch(0.72 0.11 195)` |
+| `--label` | Washi-tape section labels (light moss) | `oklch(0.82 0.07 125)` | `oklch(0.48 0.07 125)` |
 | `--on-accent` | Text on the accent | `oklch(0.97 0.015 115)` | `oklch(0.22 0.03 255)` |
 
 **Rules**
 - OKLCH only. Never `#000` or `#fff`. Paper neutrals lean lichen (hue 115), ink, pencil and desk lean blue (hue 255).
-- One accent: blue-green. The labels are a lighter tint of it, never a second hue. Keep it under about 10% of any screen.
-- Moss is quiet support (tape), never for buttons or text links.
+- Blue-green is only for buttons (plus selected choices and the focus ring). Nothing else uses it.
+- Moss carries labels, tape, link underlines, warning rules, step numbers and map pins. Pencil carries notes and captions. Neither is used for buttons.
 - Grid paper is two 1px line patterns, not a gradient wash. Separators are dashed, like pencil lines.
-- Warnings use ink on a light accent tint with an accent rule on the left and the word "Warning". No red.
+- Warnings use ink on a light moss tint with a moss rule on the left and the word "Warning". No red.
 - Body text is always `--ink` on `--bg` or `--surface`. `--pencil` only for text of 15px and up.
 
 ## 4. Type
@@ -115,7 +115,7 @@ All three are free on Google Fonts. Load once with `display=swap`. Fallbacks: `Y
 
 The one memorable thing. Every algae, plant or photo is shown as a **specimen plate**:
 - The photo sits on a `--surface` card with a 4px radius, a slight rotation (`-0.6deg` or `0.8deg`, alternating) and two strips of moss-tinted tape (`--tape`) drawn in CSS at the top corners.
-- The whole page is a notebook sheet: grid paper with spiral holes and coil rings along the top, lying on the ink-blue desk. Section labels are blue-green washi-tape strips in Kalam, slightly rotated.
+- The whole page is a notebook sheet: grid paper with spiral holes and coil rings along the top, lying on a deeper lichen desk. Section labels are moss washi-tape strips in Kalam, slightly rotated.
 - Below it, a **label slip** in Literata: the common name, the Dutch name in brackets (for example *Duckweed (kroos)*), and a one-line "how to spot it".
 - Beside it (or below on phones), a **pencilled margin note** in Kalam and `--pencil`, with a small hand-drawn arrow (inline SVG, 1.5px stroke, round caps) pointing at the photo. The note says what it does to the river, for example *"uses up the oxygen when it dies, so fish suffocate"*.
 

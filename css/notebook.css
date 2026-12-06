@@ -1,7 +1,7 @@
 
 /* Clean Leie: one stylesheet for every page, from design.md "Field notebook". Mobile first. */
 :root{color-scheme:light dark;
-  --desk:light-dark(oklch(0.30 0.035 255),oklch(0.17 0.02 255));
+  --desk:light-dark(oklch(0.86 0.035 115),oklch(0.17 0.02 255));
   --bg:light-dark(oklch(0.94 0.025 115),oklch(0.24 0.025 255));
   --grid:light-dark(oklch(0.875 0.03 115),oklch(0.30 0.025 255));
   --surface:light-dark(oklch(0.97 0.015 115),oklch(0.29 0.025 255));
@@ -11,15 +11,15 @@
   --moss:light-dark(oklch(0.60 0.08 125),oklch(0.68 0.08 125));
   --tape:light-dark(oklch(0.60 0.08 125 / .35),oklch(0.68 0.08 125 / .35));
   --accent:light-dark(oklch(0.55 0.11 195),oklch(0.72 0.11 195));
-  --label:light-dark(oklch(0.80 0.08 195),oklch(0.50 0.09 195));
+  --label:light-dark(oklch(0.82 0.07 125),oklch(0.48 0.07 125));
   --on-accent:light-dark(oklch(0.97 0.015 115),oklch(0.22 0.03 255));
   --serif:"Young Serif",Georgia,serif;--hand:Kalam,"Comic Neue",cursive}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;overflow-x:clip}
 body{margin:0;background:var(--desk);padding:clamp(8px,3vw,40px) clamp(6px,3vw,40px);color:var(--ink);font:400 17px/1.65 Literata,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
-a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
-a:hover{color:var(--accent)}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--moss);text-underline-offset:3px}
+a:hover{color:var(--ink);text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0 0 24px}
 h1{font-size:clamp(36px,7vw,56px);line-height:1.05}
@@ -31,7 +31,7 @@ section{padding:clamp(48px,8vw,112px) 0;border-top:1px dashed var(--line)}
 /* the notebook sheet: grid paper on a slate desk, spiral holes along the top */
 .sheet{position:relative;max-width:1240px;margin:0 auto;padding-top:30px;border-radius:6px;background-color:var(--bg);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
-  box-shadow:0 30px 60px -30px oklch(0.12 0.03 255 / .7)}
+  box-shadow:0 30px 60px -30px oklch(0.35 0.04 115 / .45)}
 .sheet::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-radius:6px 6px 0 0;
   background:radial-gradient(circle at 50% 62%,var(--desk) 0 5px,transparent 5.5px) 6px 0/26px 30px repeat-x,var(--bg)}
 .sheet::after{content:"";position:absolute;top:-10px;left:6px;right:6px;height:22px;pointer-events:none;
@@ -39,7 +39,7 @@ section{padding:clamp(48px,8vw,112px) 0;border-top:1px dashed var(--line)}
 .read{max-width:62ch}
 /* image placeholders stay until Step 4 */
 .eyebrow{display:inline-block;font:400 19px/1.2 var(--hand);color:var(--ink);background:var(--label);padding:4px 14px 3px;margin:0 0 14px;transform:rotate(-1.5deg);box-shadow:0 2px 3px -2px oklch(0.2 0.03 255 / .5)}
-.hl{font-style:normal;text-decoration:underline wavy var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.hl{font-style:normal;text-decoration:underline wavy var(--moss);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .todo{background:light-dark(oklch(0.93 0.08 100),oklch(0.4 0.06 100));padding:0 4px;border-radius:3px}
 .img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--line)}
 .map{aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;background:var(--bg);display:grid;place-items:center;color:var(--pencil);text-align:center;padding:16px;z-index:0}
@@ -88,7 +88,7 @@ nav a[aria-current]{text-decoration-thickness:2px}
 .rows li .note{margin:0}
 /* specimens */
 .specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:40px 32px;margin:40px 0 32px}
-.warn{margin-top:14px;padding:10px 12px;background:color-mix(in oklch,var(--accent) 14%,var(--surface));border-left:2px solid var(--accent);font-size:15px;display:flex;gap:8px}
+.warn{margin-top:14px;padding:10px 12px;background:color-mix(in oklch,var(--moss) 14%,var(--surface));border-left:2px solid var(--moss);font-size:15px;display:flex;gap:8px}
 .warn svg{flex:none;width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6;margin-top:2px}
 /* report band */
 .report .wrap>div:first-child{background:var(--surface);padding:clamp(20px,3vw,32px);border:1.5px dashed var(--line);border-radius:6px}
@@ -144,7 +144,7 @@ nav a:not(.btn):hover{text-decoration-thickness:2px}
 .hint{font-size:15px}
 .label{display:inline-block;font:400 19px/1.2 var(--hand);color:var(--ink);background:var(--label);padding:4px 14px 3px;margin:0 0 14px;transform:rotate(-1.5deg)}
 /* warnings */
-.alert{padding:14px 16px;background:color-mix(in oklch,var(--accent) 14%,var(--surface));border-left:3px solid var(--accent);border-radius:0 4px 4px 0;max-width:75ch}
+.alert{padding:14px 16px;background:color-mix(in oklch,var(--moss) 14%,var(--surface));border-left:3px solid var(--moss);border-radius:0 4px 4px 0;max-width:75ch}
 /* cards are taped sheets of paper, not identical tiles: alternate tilt */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 32px;align-items:start;list-style:none;padding:0}
 .card{position:relative;background:var(--surface);padding:20px 20px 22px;border-radius:4px;box-shadow:0 12px 24px -14px oklch(0.25 0.04 255 / .55);transform:rotate(-.4deg)}
@@ -161,7 +161,7 @@ nav a:not(.btn):hover{text-decoration-thickness:2px}
 /* numbered steps: a real sequence, so numbers are allowed */
 .chain{counter-reset:s;list-style:none;padding:0;max-width:70ch}
 .chain li{counter-increment:s;position:relative;padding:18px 0 18px 56px;border-top:1px dashed var(--line)}
-.chain li::before{content:counter(s);position:absolute;left:0;top:14px;font:400 30px/1 var(--serif);color:var(--accent)}
+.chain li::before{content:counter(s);position:absolute;left:0;top:14px;font:400 30px/1 var(--serif);color:var(--moss)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 /* forms */
 form{max-width:680px}
@@ -177,7 +177,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 input[type=radio],input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 form .btn{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.status{margin-top:16px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface)}
+.status{margin-top:16px;padding:12px 14px;border-left:3px solid var(--moss);background:var(--surface)}
 .status:empty{display:none}
 #map{height:320px;border:1px solid var(--line);border-radius:4px;margin-top:8px}
 .todo{background:light-dark(oklch(0.93 0.08 100),oklch(0.4 0.06 100));padding:0 4px;border-radius:3px}
@@ -185,7 +185,7 @@ form .btn{background:var(--accent);border-color:var(--accent);color:var(--on-acc
 /* home: Europe figures as a ruled list, the figure in display type */
 .figures{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .figures li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 0;border-top:1px dashed var(--line)}
-.figures b{font:400 30px/1 var(--serif);color:var(--accent);white-space:nowrap}
+.figures b{font:400 30px/1 var(--serif);color:var(--moss);white-space:nowrap}
 .sources{font-size:15px}.sources ol{padding-left:1.3em;max-width:80ch}.sources li{margin:6px 0}
 .cite{font-size:13px;vertical-align:super;line-height:0}
 @media(max-width:900px){.photo-hero,.split{grid-template-columns:minmax(0,1fr)}.hero-photo{grid-column:1;grid-row:2}.photo-hero .credit{grid-row:3;justify-self:start}.figures{grid-template-columns:minmax(0,1fr)}}
