@@ -1,6 +1,6 @@
 # Clean Leie design system: "Field notebook"
 
-This is the source of truth for how the Clean Leie website looks, reads and moves. Every later build step reads this file first. Chosen by Nil on 6 December 2026 from three directions (preview: `design/design-preview.html`).
+This is the source of truth for how the Clean Leie website looks, reads and moves. Every later build step reads this file first. Direction chosen by Nil on 6 December 2026 from three options (preview: `design/design-preview.html`).
 
 ---
 
@@ -104,16 +104,26 @@ The one memorable thing. Every algae, plant or photo is shown as a **specimen pl
 
 Spend all the boldness here. Everything around it stays plain: paper, ink, generous space.
 
-## 7. Motion
+## 7. Motion: Bold and kinetic
 
-**Structural (allowed):**
-- Opening and closing things the user tapped: an algae card expanding, the mobile menu, a form step. 180–220ms, `ease-out`, height or opacity only.
-- Form feedback: the submit button changes to "Sending…" then "Report sent". Success message fades in over 200ms.
+Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built with native CSS scroll-driven animations (`animation-timeline: view()`), no JavaScript library. Browsers without support simply show the page still.
 
-**Polish (one moment only):**
-- On the home page, the margin note's arrow **draws itself once** (SVG `stroke-dashoffset`, 600ms) when the first specimen plate scrolls into view. That's the only decorative motion on the site.
+**Structural (things the user caused):**
+- Opening and closing: an algae card expanding, the mobile menu, a form step. 180–220ms, `ease-out`.
+- Form feedback: "Sending…" then "Report sent", the confirmation fades in over 200ms.
 
-**Restraint rule:** no scroll-triggered fades on sections, no hover lifts on cards, no parallax, no auto-playing carousels. If it moves and the user didn't cause it, it's the arrow, or it's cut. Everything respects `prefers-reduced-motion: reduce` (the arrow appears already drawn, transitions become instant).
+**On load (the hero is alive before the first scroll):**
+- The thesis headline, lede and buttons rise 48px into place in a short stagger (0, 150, 300ms; 900ms each).
+- The hero specimen plate drops in from above, rotated, and settles at its resting angle.
+- The pencil arrow on the plate then draws itself (600ms).
+
+**On scroll (scrubbed to scroll position):**
+- The hero slides up, shrinks slightly and fades as it leaves the screen.
+- "Why it harms the river" is **pinned**: its heading stays fixed on the left while each harm slides in from the right.
+- Specimen plates are "pinned up" as they enter: they rise from below with an exaggerated tilt and settle at their resting angle.
+- Section headings grow from 82% to full size as they enter.
+
+**Restraint rule:** motion belongs to the hero, the pinned harms, the specimen plates and section headings only. No parallax backgrounds, no hover lifts, no auto-playing carousels, no motion on body text, buttons or the suppliers list. Every scroll effect must finish while the element is still fully readable. Everything respects `prefers-reduced-motion: reduce`: the page shows still, the arrow is already drawn, transitions are instant.
 
 ## 8. Components
 

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,600&family=Kalam&display=swap" rel="stylesheet">
 <style>
-/* Step 2 of design.md "Field notebook": structure + Minimal motion (one arrow draws on load, menu opens). */
+/* Step 2 of design.md "Field notebook": structure + Bold and kinetic motion (CSS scroll-driven, no library). */
 :root{color-scheme:light dark;
   --bg:light-dark(oklch(0.94 0.025 115),oklch(0.24 0.025 255));
   --surface:light-dark(oklch(0.97 0.015 115),oklch(0.29 0.025 255));
@@ -62,8 +62,8 @@ nav a[aria-current]{text-decoration-thickness:2px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(40px,7vw,96px) 0}
 .lede{font-size:18px;max-width:52ch}
 /* signature: specimen plate + margin note */
-.plate{position:relative;background:var(--surface);padding:14px 14px 16px;border-radius:4px;box-shadow:0 10px 24px -14px color-mix(in oklch,var(--ink) 55%,transparent);transform:rotate(-.6deg)}
-.plate:nth-of-type(even){transform:rotate(.8deg)}
+.plate{position:relative;background:var(--surface);padding:14px 14px 16px;border-radius:4px;box-shadow:0 10px 24px -14px color-mix(in oklch,var(--ink) 55%,transparent);--r:-.6deg;transform:rotate(var(--r))}
+.plate:nth-child(even){--r:.8deg}
 .plate::before,.plate::after{content:"";position:absolute;top:-10px;width:64px;height:22px;background:color-mix(in oklch,var(--moss) 35%,transparent)}
 .plate::before{left:18px;transform:rotate(-4deg)}.plate::after{right:18px;transform:rotate(5deg)}
 .plate .img{border-style:dashed}
@@ -72,14 +72,17 @@ nav a[aria-current]{text-decoration-thickness:2px}
 .note{font:400 18px/1.35 var(--hand);color:var(--pencil);display:flex;gap:6px;align-items:flex-start;margin-top:14px;max-width:26ch}
 .note svg{flex:none;width:56px;height:40px;stroke:var(--pencil);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hero .note svg{transform:rotate(-100deg)}
-.draw path{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .6s ease-out .5s forwards}
+.draw path{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .6s ease-out 1.1s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-/* harms: ruled rows with margin notes */
+/* harms: heading pinned on the left while the rows scroll past */
+.pin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
+.pin h2{position:sticky;top:120px;font-size:clamp(30px,5vw,42px);line-height:1.1}
+.rows li{min-height:36vh;align-content:center}
 .rows{list-style:none;margin:0;padding:0}
-.rows li{display:grid;grid-template-columns:minmax(0,62ch) minmax(0,1fr);gap:32px;padding:24px 0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14ch);gap:32px;padding:24px 0;border-top:1px solid var(--line)}
 .rows li .note{margin:0}
 /* specimens */
-.specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin:40px 0 32px}
+.specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:40px 32px;margin:40px 0 32px}
 .warn{margin-top:14px;padding:10px 12px;background:color-mix(in oklch,var(--accent) 14%,var(--surface));border-left:2px solid var(--accent);font-size:15px;display:flex;gap:8px}
 .warn svg{flex:none;width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6;margin-top:2px}
 /* report band */
@@ -99,7 +102,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   .hero,.report .wrap,.cleanup .wrap{grid-template-columns:minmax(0,1fr)}
   .specimens{grid-template-columns:minmax(0,1fr);max-width:440px}
   .rows li,.suppliers li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pin{grid-template-columns:minmax(0,1fr)}.pin h2{position:static}.rows li{min-height:0}
 }
+/* Bold and kinetic (design.md section 7). Load: hero moves in. Scroll: pinned harms, scrubbed plates, hero exit. */
+@media(prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lede{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+  .hero .actions{animation:rise .9s cubic-bezier(.2,.7,.2,1) .3s both}
+  .hero .plate{animation:drop 1s cubic-bezier(.2,.8,.2,1.1) .35s both}
+  @supports (animation-timeline:view()){
+    .hero{animation:exit linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    .rows li{animation:slide linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    .specimens .plate{animation:pinup linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .report h2,.cleanup h2,#suppliers h2,#recognise h2{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  }
+}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-90px) rotate(-7deg)}}
+@keyframes exit{to{opacity:.15;transform:translateY(-12vh) scale(.94)}}
+@keyframes slide{from{opacity:.12;transform:translateX(18vw)}}
+@keyframes pinup{from{opacity:0;transform:translateY(160px) rotate(calc(var(--r) * 14))}}
+@keyframes grow{from{opacity:.2;transform:scale(.82);transform-origin:left center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -137,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   </div>
 
   <section id="why">
-    <div class="wrap">
+    <div class="wrap pin">
       <h2 class="ph">Placeholder heading: why algae is bad for the river</h2>
       <ul class="rows">
         <li><div><h3 class="ph">Harm one: oxygen</h3><p class="ph">Placeholder copy: what happens to fish and snails when a bloom dies off.</p></div><p class="note ph">margin note</p></li>
