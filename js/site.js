@@ -23,10 +23,10 @@
       if(k==='calm')location.reload(); // motion libraries start once per page load
     });
   });
-  const lang=document.getElementById('lang'),soon=document.getElementById('soon');
-  if(lang)lang.addEventListener('click',()=>{soon.hidden=!soon.hidden});
   const gear=document.getElementById('settings');
-  if(gear)gear.addEventListener('click',()=>{const o=gear.parentElement.classList.toggle('open');gear.setAttribute('aria-expanded',o);if(!o)soon.hidden=true});
+  if(gear)gear.addEventListener('click',()=>{const o=gear.parentElement.classList.toggle('open');gear.setAttribute('aria-expanded',o);});
+  // tapping anywhere else closes the settings again
+  if(gear)document.addEventListener('click',e=>{if(!e.target.closest('.rail')){gear.parentElement.classList.remove('open');gear.setAttribute('aria-expanded','false')}});
 
   // header settles into a quiet bar once the hero is passed
   const head=document.querySelector('header'),hero=document.querySelector('.hero, .photo-hero');
@@ -46,14 +46,7 @@
 
   if(!still && window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
-    // smooth inertia scrolling, driven by GSAP's ticker
-    if(window.Lenis){
-      const lenis=new Lenis({lerp:.16,wheelMultiplier:1.05});
-      // in-page links glide to their section (Lenis takes over native smooth scroll)
-      document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:-80,duration:1.2});history.pushState(null,'',a.getAttribute('href'))});
-      lenis.on('scroll',ScrollTrigger.update);
-      gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-    }
+    // native scrolling; in-page links glide via CSS scroll-behavior
     // load-in: hero text rises, the specimen plate drops and settles
     const ease='power3.out';
     if(document.querySelector('.hero')){
@@ -65,12 +58,12 @@
     }
     // inner pages: the page title rises in once
     if(document.querySelector('.photo-hero-text'))gsap.from('.photo-hero-text > *',{y:40,opacity:0,duration:.8,ease,stagger:.1});
-    // pinned harms: each slides in while the heading stays put
-    gsap.utils.toArray('.rows li').forEach(li=>gsap.from(li,{x:'18vw',opacity:.12,ease:'none',scrollTrigger:{trigger:li,start:'top 95%',end:'top 55%',scrub:true}}));
-    // specimen plates are pinned up into the notebook
-    gsap.utils.toArray('.specimens .plate, .cards > .card').forEach((pl,i)=>gsap.from(pl,{y:160,rotation:i%2?11:-8,opacity:0,ease:'none',scrollTrigger:{trigger:pl,start:'top 100%',end:'top 60%',scrub:true}}));
-    // section headings grow into place
-    gsap.utils.toArray('section h2').forEach(h=>gsap.from(h,{scale:.82,opacity:.2,transformOrigin:'left center',ease:'none',scrollTrigger:{trigger:h,start:'top 95%',end:'top 65%',scrub:true}}));
+    // one-time reveals: they run once on entry, then cost nothing while scrolling
+    gsap.utils.toArray('.rows li').forEach(li=>gsap.from(li,{x:120,opacity:0,duration:.8,ease,scrollTrigger:{trigger:li,start:'top 88%',once:true}}));
+    // specimen plates drop into the notebook
+    gsap.utils.toArray('.specimens .plate, .cards > .card').forEach((pl,i)=>gsap.from(pl,{y:120,rotation:i%2?9:-7,opacity:0,duration:.9,ease:'back.out(1.3)',scrollTrigger:{trigger:pl,start:'top 92%',once:true}}));
+    // section headings rise into place
+    gsap.utils.toArray('section h2').forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.7,ease,scrollTrigger:{trigger:h,start:'top 90%',once:true}}));
   }
 
   // magnetic primary button: a small pull toward the pointer, mouse only

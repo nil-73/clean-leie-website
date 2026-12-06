@@ -10,7 +10,7 @@ report.html      Report form (map + photo)  → js/report.js, js/config.js
 cleanup.html     Do-it-yourself cleanup guide
 privacy.html     GDPR privacy notice
 css/notebook.css One stylesheet for every page (design system: design.md)
-js/site.js       Menu, header, motion (GSAP + Lenis) and the home map
+js/site.js       Menu, header, motion (GSAP), settings, mobile tab bar and the home map
 img/             Put your own photos here
 nl/              Dutch versions of every page (same files, translated)
 supabase/schema.sql  Database table + security rules for reports

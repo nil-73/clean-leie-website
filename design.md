@@ -123,7 +123,7 @@ Spend all the boldness here. Everything around it stays plain: paper, ink, gener
 
 ## 7. Motion: Bold and kinetic
 
-Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built with **GSAP + ScrollTrigger** (scrub and load-in) and **Lenis** (inertia scrolling), loaded from CDNs. If the scripts fail to load, the page shows still and complete.
+Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built with **GSAP + ScrollTrigger**, loaded from a CDN. Scrolling itself is the browser's own (no Lenis): inertia scrolling in JavaScript made the page feel laggy on real devices. If the scripts fail to load, the page shows still and complete.
 
 **Structural (things the user caused):**
 - Opening and closing: an algae card expanding, the mobile menu, a form step. 180–220ms, `ease-out`.
@@ -134,33 +134,34 @@ Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built
 - The hero specimen plate drops in from above, rotated, and settles at its resting angle.
 - The pencil arrow on the plate then draws itself (600ms).
 
-**On scroll (scrubbed to scroll position):**
-- The hero slides up, shrinks slightly and fades as it leaves the screen.
+**On scroll:** only the hero is scrubbed to the scroll position (it slides up and fades, its photo has a gentle parallax). Everything else plays **once** when it enters and then costs nothing while scrolling:
 - "Why it harms the river" is **pinned**: its heading stays fixed on the left while each harm slides in from the right.
-- Specimen plates are "pinned up" as they enter: they rise from below with an exaggerated tilt and settle at their resting angle.
-- Section headings grow from 82% to full size as they enter.
+- Specimen plates and cards are "pinned up": they rise from below with a tilt and settle at their resting angle.
+- Section headings rise 40px and fade in. No scaling of text, because scaled text is re-drawn every frame.
+
+**Performance rules:** animate only `transform` and `opacity`; scrub only the hero; `will-change` only on the hero plate and hero text; no animated full-screen layers.
 
 **Polish (Step 5):**
-- Film grain: a faint SVG noise layer over the page (7% opacity) that shifts four times a second.
+- Film grain: a faint, still SVG noise layer over the page (7% opacity). It used to shift four times a second; that was cut for smooth scrolling.
 - Magnetic primary button: "Report what you see" in the page body pulls slightly toward a mouse pointer.
 - The hero photo has a gentle parallax, and the hero text drifts up and fades as you scroll past.
 - The header settles into a solid paper bar with a soft line and shadow once you pass the hero. No blur, because blur over content is glassmorphism.
 - Quiet hovers: nav underlines thicken, harm notes darken to ink, supplier rows get a paper tint.
 - Removed on purpose: the custom cursor. A field notebook doesn't need one, and the page felt the same without it.
 
-**Restraint rule:** motion belongs to the hero, the pinned harms, the specimen plates and section headings only. No parallax backgrounds, no hover lifts, no auto-playing carousels, no motion on body text, buttons or the suppliers list. Every scroll effect must finish while the element is still fully readable. Everything respects `prefers-reduced-motion: reduce`: the page shows still, the arrow is already drawn, transitions are instant, grain stops. Grain motion also stops and the magnetic pull is off on touch devices.
+**Restraint rule:** motion belongs to the hero, the pinned harms, the specimen plates and section headings only. No parallax backgrounds, no hover lifts, no auto-playing carousels, no motion on body text, buttons or the suppliers list. Every scroll effect must finish while the element is still fully readable. Everything respects `prefers-reduced-motion: reduce`: the page shows still, the arrow is already drawn, transitions are instant. The magnetic pull is off on touch devices.
 
 ## 7b. Settings rail
 
-Round icon buttons on the desk to the right of the notebook (on phones: a settings button in the bottom-right corner that opens them). Each choice is stored on the visitor's device.
+Round icon buttons on the desk to the right of the notebook (on phones: a standard cog in the top-right corner of the header that opens them; tapping elsewhere closes them). Each choice is stored on the visitor's device.
 - Light/dark mode (follows the device until changed).
 - Larger text (the page is zoomed to 115%).
-- Calm motion (switches off GSAP, Lenis, grain and every animation; in-page links jump instead of glide).
+- Calm motion (switches off GSAP and every animation; in-page links jump instead of glide).
 - High contrast (pencil text becomes ink, stronger lines, no grain).
 - Plain font (Kalam notes and labels switch to Literata).
 - Language: "NL" / "EN" switches between the English pages and the Dutch pages in `/nl/`, keeping you on the same page.
 
-In-page links glide to their section with Lenis, unless calm motion or the device's reduced-motion setting is on.
+In-page links glide to their section with native CSS `scroll-behavior: smooth`, unless calm motion or the device's reduced-motion setting is on.
 
 ## 8. Components
 
@@ -170,7 +171,8 @@ In-page links glide to their section with Lenis, unless calm motion or the devic
 - **Focus ring:** `outline: 3px solid var(--accent); outline-offset: 3px` on every interactive element. Never removed.
 - **Specimen plate:** see section 6.
 - **Warning note:** accent-tint background, ink text, a 2px `--accent` rule on the left, an inline SVG warning icon, starts with the word "Warning". Used for toxic blue-green algae and safety in the cleanup guide.
-- **Navigation:** a plain row of text links in Literata on `--bg`, the current page underlined. On phones, a "Menu" button opens a full-width list (no hamburger icon alone; the word "Menu" is shown).
+- **Navigation:** a plain row of text links in Literata on `--bg`, the current page underlined. On phones (700px and narrower) the top links are hidden and a fixed **bottom tab bar** takes over: Home, Algae, Report, Suppliers, Clean up, each an outline icon with a label under it, the current page in `--accent`. It respects the phone's safe area. Between 701 and 820px a "Menu" button opens a full-width list.
+- **Phones:** main buttons and the form's send button span the full width; answer choices sit in a two-column grid; maps fill their column at 4:3 (home) or 320px tall (report form).
 - **Form fields:** `--surface` background, 1px `--line` border, 4px radius, 17px text (prevents zoom on iOS), labels above fields, help text in `--pencil` 15px. Optional fields say "(optional)" in the label.
 - **Supplier entry:** a ruled list, not cards: name, what they sell, address, link. All entries look identical so none reads as an advert.
 - **Footer:** paper colour, ruled line on top, project credit (HOGENT E-lab), privacy link, photo credits.
