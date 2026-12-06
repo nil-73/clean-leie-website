@@ -106,7 +106,7 @@ Spend all the boldness here. Everything around it stays plain: paper, ink, gener
 
 ## 7. Motion: Bold and kinetic
 
-Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built with native CSS scroll-driven animations (`animation-timeline: view()`), no JavaScript library. Browsers without support simply show the page still.
+Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built with **GSAP + ScrollTrigger** (scrub and load-in) and **Lenis** (inertia scrolling), loaded from CDNs. If the scripts fail to load, the page shows still and complete.
 
 **Structural (things the user caused):**
 - Opening and closing: an algae card expanding, the mobile menu, a form step. 180–220ms, `ease-out`.
@@ -123,7 +123,15 @@ Chosen by Nil on 6 December 2026. Big, confident moves tied to the scroll, built
 - Specimen plates are "pinned up" as they enter: they rise from below with an exaggerated tilt and settle at their resting angle.
 - Section headings grow from 82% to full size as they enter.
 
-**Restraint rule:** motion belongs to the hero, the pinned harms, the specimen plates and section headings only. No parallax backgrounds, no hover lifts, no auto-playing carousels, no motion on body text, buttons or the suppliers list. Every scroll effect must finish while the element is still fully readable. Everything respects `prefers-reduced-motion: reduce`: the page shows still, the arrow is already drawn, transitions are instant.
+**Polish (Step 5):**
+- Film grain: a faint SVG noise layer over the page (7% opacity) that shifts four times a second.
+- Magnetic primary button: "Report what you see" in the page body pulls slightly toward a mouse pointer.
+- The hero photo has a gentle parallax, and the hero text drifts up and fades as you scroll past.
+- The header settles into a solid paper bar with a soft line and shadow once you pass the hero. No blur, because blur over content is glassmorphism.
+- Quiet hovers: nav underlines thicken, harm notes darken to ink, supplier rows get a paper tint.
+- Removed on purpose: the custom cursor. A field notebook doesn't need one, and the page felt the same without it.
+
+**Restraint rule:** motion belongs to the hero, the pinned harms, the specimen plates and section headings only. No parallax backgrounds, no hover lifts, no auto-playing carousels, no motion on body text, buttons or the suppliers list. Every scroll effect must finish while the element is still fully readable. Everything respects `prefers-reduced-motion: reduce`: the page shows still, the arrow is already drawn, transitions are instant, grain stops. Grain motion also stops and the magnetic pull is off on touch devices.
 
 ## 8. Components
 
