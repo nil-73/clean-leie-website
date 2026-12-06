@@ -36,7 +36,7 @@
   // map of the spots people report most (approximate positions)
   if(window.L&&document.querySelector('#map.home-map')){
     const m=L.map(document.querySelector('#map.home-map'),{scrollWheelZoom:false}).setView([51.0555,3.7215],14);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(m).once('tileerror',()=>{const p=document.createElement('p');p.className='map-note';p.textContent=nl?'De kaartachtergrond kon niet laden. De punten tonen de plekken.':'The map background couldn\'t load. The dots show the spots.';m.getContainer().after(p)});
     [['Graslei',51.0545,3.7210],['Korenlei',51.0548,3.7200],['Gravensteen',51.0572,3.7208],['Lieve',51.0585,3.7175],['Coupure',51.0510,3.7135],['Portus Ganda',51.0553,3.7335]]
       .forEach(([t,la,lo])=>L.circleMarker([la,lo],{radius:7,color:'oklch(0.27 0.04 255)',weight:2,fillColor:'oklch(0.60 0.08 125)',fillOpacity:.9}).addTo(m).bindTooltip(t));
   }
